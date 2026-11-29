@@ -38,6 +38,6 @@ which this constraint stops binding.
 
 ## Verified
 
-`reports/2026-08-15-kusto-language-preflight.md`, items 1, 4 and 5. Platform's
-reference is at `Directory.Packages.props`; note it is currently a plain minimum
-rather than the `[12.4.1]` exact pin this constraint's table calls for.
+Historical source preflight: `reports/2026-08-15-kusto-language-preflight.md`, items 1, 4 and 5. The Agent and Platform exact pins are now enforced and qualified at `2dbc307e` and `86754f1b` respectively; see the [29 November qualification evidence](../reports/2026-11-28-dependency-compatibility-qualification.md).
+
+**Verified limitation:** the packed scalar library compiled against 9.2.0 exposes signatures referencing signed `Kusto.Language` (public key token `829a00acde12d551`); the 12.4.1 assembly is unsigned. The actual Agent typed consumer compiled and passed. The actual Platform typed consumer failed CS0012, while the reflective runtime coexistence probe and Platform regressions passed. Runtime resolution therefore does not establish normal strongly typed C# consumer compatibility. No change to the Accepted version span or approved scalar API is made here. Coordinated latest-stable Kusto alignment belongs to the owner-deferred Rx.Kql maintenance work in the consolidated roadmap. Do not use reflection as a production workaround.
