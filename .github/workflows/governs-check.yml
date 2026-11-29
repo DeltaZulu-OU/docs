@@ -9,7 +9,7 @@ name: governs-check
 
 on:
   push:
-    branches: [master]
+    branches: [master, docs/packed-consumer-qualification]
   pull_request:
   schedule:
     # Weekly: code can be deleted in another repository without anything
