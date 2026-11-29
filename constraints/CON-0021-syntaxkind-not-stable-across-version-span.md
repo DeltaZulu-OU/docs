@@ -48,8 +48,7 @@ other enum types and the correctness of any mitigation require evidence.
 
 The historical [September 3 report](../reports/2026-09-03-syntaxkind-version-instability.md)
 records reflection and a packed-library consumer experiment on the former
-compiler-extraction branches. Its results have not been independently
-rerun during this reconciliation. The experiment does not authorize the
+compiler-extraction branches. The [28–29 November qualification](../reports/2026-11-28-dependency-compatibility-qualification.md) independently reproduced the five documented differences by reflection and verified absence of Syntax type references in the packed scalar library. The same packed binary passed reflective runtime probes across the version span. Ordinary typed Platform consumption remains incompatible because of the separate assembly-signing mismatch documented in CON-0006. Neither result qualifies the Platform query compiler for a new Kusto version. The experiment does not authorize the
 archived compiler relocation; current DEC-0032 remains binding. The
 [original Constraint wording](../archive/legacy-proposals/2026-09-03-original-CON-0021.md) is preserved verbatim as historical
 evidence.
