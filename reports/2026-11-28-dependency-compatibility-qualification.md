@@ -122,3 +122,35 @@ Agent experimentally resolved LocalStream 1.1.0 instead of 1.0.0. Other changes:
 Removed the temporary Agent qualification workflow in `3a4f0187624799ee1cdb1065d3112b37512fced4` on the qualification branch; comparison against master showed two commits ahead, zero behind and no file differences. The LocalStream state-compatibility branch `f97615bf` likewise has no file differences from its current main. No empty integration commits required; branch deletion is not exposed by the connector.
 
 C14 remains partial: the ordinary typed Kql/Platform incompatibility is reproduced and still governed by CON-0006/CON-0021 and separately deferred Rx.Kql version alignment. No production reflection workaround, package publication, version change or new temporal policy. Cross-host candidate-consumer testing, future release identity/adoption and applicable migration/recovery gates must be distinguished from the integrated default-branch baseline.
+
+### Supported-host packed consumer and version inventory follow-up
+
+[Run 46237790244](https://github.com/DeltaZulu-OU/DeltaZulu.Agent/actions/runs/46237790244), candidate `3ddf44f9`, passed ten jobs: the same four candidate package builds as the previous Linux probe and six consumer jobs on Ubuntu, Windows and macOS. Every consumer checked installed archives byte-for-byte. Agent 338/337/337 passes (two expected skips); Platform 1430/1430/1430 passes (no skips); total 5302 passes and zero failures. The same four Agent transitive changes reproduced on every host; Platform had no additional resolution changes. All 72 configured-source vulnerability audit project executions reported none.
+
+| Package | Candidate SHA-256 (this run) |
+| --- | --- |
+| Forward | `cf015796fbe1ed2fd093ad2dde76ccb9b31b72f6edaac675ac215561c27c2c5f` |
+| Parse | `ac03accd0eb035083293fbc8d566a97d769323bf3046b1b031cbaaa1e14d5935` |
+| DurableBuffer | `04dd397f0f6302c6016fb19620c733a353107336b8560a1572228325c92365a3` |
+| LocalStream | `92544214b7acf60245c49cfc2ca2a1845e93f6e76383a6f1b4f0840288aa428e` |
+| LocalStream.Query | `015490cff54b7a818245ea10843ddec1012b9e0e4cc32ed6281dbc95f83b93fe` |
+
+The archive hashes are scoped to this run, not reproducible-build claims across independent pack runs. Cleanup `de94ba4c` leaves the temporary branch four ahead, zero behind Agent master with no file differences. No empty integration required. The isolated test graphs do not change production package identities or Kql typed compatibility.
+
+[Estate version audit 46237872918](https://github.com/DeltaZulu-OU/DeltaZulu.Agent/actions/runs/46237872918), candidate `bff49cbb`, passed all eight Ubuntu jobs: locked restore and unchanged lockfiles, direct/transitive inventory, stable direct-version listing and configured-source vulnerability audit. Forward and Parse had no reported direct updates; Kql's Kusto update remains constrained. The other five repositories had older test and/or runtime dependencies. This demonstrates why reproducible locked builds alone do not complete version selection. The temporary workflow was removed at `f06c3563`, with no net master file differences.
+
+LocalStream recovery branch `36ad107` reconciled with `470190c` at `a353973b`: [46237648729](https://github.com/DeltaZulu-OU/DeltaZulu.LocalStream/actions/runs/46237648729) passed 382 tests, two expected Windows skips. Cleanup restored the permanent workflow trigger; only the 54-line recovery test remained in the net diff. Integrated non-forcibly at `4d365eea`; permanent [Unit Tests](https://github.com/DeltaZulu-OU/DeltaZulu.LocalStream/actions/runs/46237765556) and [Push](https://github.com/DeltaZulu-OU/DeltaZulu.LocalStream/actions/runs/46237765469) passed. The test simulates interruption after result sink commit, before output acknowledgement, verifies duplicate replay, durable acknowledgement and checkpoint. It does not reproduce an OS process crash or resolve C07 transaction-affinity issues.
+
+### Test dependency updates
+
+Microsoft.NET.Test.Sdk 18.12.0 and MSTest TestAdapter/TestFramework 4.5.3 were selected from the stable-version inventory, with actual generated locks captured and reviewed. No release versions or production sources changed.
+
+| Repository | Candidate / three-host qualification | Integration / permanent CI | Tests |
+| --- | --- | --- | --- |
+| DurableBuffer | `f69c02f2` [46238186147](https://github.com/DeltaZulu-OU/DeltaZulu.DurableBuffer/actions/runs/46238186147) | `c021c33b` [Unit Tests](https://github.com/DeltaZulu-OU/DeltaZulu.DurableBuffer/actions/runs/46238339183), [Push](https://github.com/DeltaZulu-OU/DeltaZulu.DurableBuffer/actions/runs/46238339166) | 282 passed |
+| LocalStream | `2d026551` [46238188934](https://github.com/DeltaZulu-OU/DeltaZulu.LocalStream/actions/runs/46238188934) | `a293c4bb` [Unit Tests](https://github.com/DeltaZulu-OU/DeltaZulu.LocalStream/actions/runs/46238336284), [Push](https://github.com/DeltaZulu-OU/DeltaZulu.LocalStream/actions/runs/46238336492) | 382 passed, 2 expected skips |
+| LogCluster | `a0d598b0` [46238183751](https://github.com/DeltaZulu-OU/DeltaZulu.LogCluster/actions/runs/46238183751) | `f7b88f56` [Unit Tests](https://github.com/DeltaZulu-OU/DeltaZulu.LogCluster/actions/runs/46238330942), [Push](https://github.com/DeltaZulu-OU/DeltaZulu.LogCluster/actions/runs/46238331563) | 81 passed |
+
+All candidate runs passed clean locked restore, unchanged locks, Release build, regression, pack command and configured-source audit (2/6/4 projects per host respectively). LogCluster's regenerated production/RID locks had no semantic differences, so their original bytes were retained. LocalStream's regenerated Query/LiteDB project-reference metadata corrected stale `[0.1.0, )` to `[1.1.0, )`; no external runtime package versions changed. All three candidates were integrated after cleanup, with verified ancestry and successful permanent CI. Earlier host-native publication evidence remains scoped to the unchanged production/native graph.
+
+Remaining stable selection: DurableBuffer and LocalStream logging libraries (evaluate a coordinated compatible runtime family), Agent newer runtime packages including Terminal.Gui, TraceEvent, CsvHelper, LocalStream published adoption, and Platform remaining runtime candidates including Microsoft.Data.Sqlite. The separately deferred Kusto version-alignment defect is still an actual C14 blocker; no closure or release publication is inferred.
