@@ -195,3 +195,7 @@ Requalified actual packed consumers against these runtime candidates in [4623924
 The isolated graphs still resolved DI/logging abstractions 10.0.11 to 11.0.0 and introduced DiagnosticSource 11.0.0 in affected projects; Agent also resolved hashing 10.0.11 to 11.0.0. These resolution changes were explicitly reported and exercised, not treated as unchanged graphs. Consumer-only qualification workflow removed in `3a567410027fc8f62bf9e621be627df2d22a84ed`; zero net file differences from its base. No release or package was published.
 
 C14 remains partially resolved: the typed Kql Platform consumer still has the separately demonstrated Kusto assembly-identity incompatibility. Its correction requires explicit reopening of the deferred Rx.Kql version-alignment decision. Reflective coexistence is not a production remedy. CsvHelper 34 requires separately qualified API migration if selected. No newer candidate release has been adopted merely because isolated packed-consumer tests passed. Future release identities, persisted-format changes and canonical encodings retain their applicable gates; the owner-deferred DuckDB findings remain unresolved.
+
+## Rx.Kql alignment follow-up
+
+Owner-authorised modernisation and the successful three-host typed candidate qualification are recorded in the [29 November Rx.Kql alignment report](../reports/2026-11-29-rxkql-alignment-qualification.md). This supersedes the earlier deferral status, not the current deployed dependency pins. C14 remains partial pending release/adoption and actual default-branch evidence.

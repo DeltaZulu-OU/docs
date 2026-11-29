@@ -52,3 +52,5 @@ compiler-extraction branches. The [28–29 November qualification](../reports/20
 archived compiler relocation; current DEC-0032 remains binding. The
 [original Constraint wording](../archive/legacy-proposals/2026-09-03-original-CON-0021.md) is preserved verbatim as historical
 evidence.
+
+**29 November candidate evidence:** [Aligned packed consumer qualification](../reports/2026-11-29-rxkql-alignment-qualification.md) demonstrates strongly typed consumption of one 12.4.1 Kql binary in both candidate hosts. Historical SyntaxKind instability remains true; a one-version dependency policy removes this particular cross-version mismatch only after actual adoption, and does not establish future version compatibility. C06 operator semantics remain separately qualified.
