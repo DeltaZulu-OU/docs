@@ -42,3 +42,7 @@ Tests cover exact UTC ticks, timestamp-shaped strings, int/long distinction, sig
 - C05: directory/ancestor metadata durability and retention progress under cap pressure. Do not import best-effort or estimated-cap fixes from the superseded historical branch.
 - C06/C07: qualify Platform production query binding, result identity, event-time windows and durable result persistence. Existing Proton path remains explicitly unresolved.
 - No new dynamic representation, precision policy, production deployment, package publication, data deletion, issue or PR was initiated.
+
+## Owner-approved qualification exception — 1 December 2026
+
+The owner explicitly accepts the risk of outstanding macOS test failure for Forward 0.3.2 publication and Agent V0 integration. Linux and Windows qualification remain mandatory, including actual published-package adoption in Agent. The outstanding macOS jobs remain active and are not classified as passed; any later failure requires investigation. This is a bounded release-gate exception, not removal of permanent three-platform CI. It supersedes the requirement above to await all three hosts before publication or integration. Actual-feed identity, reproducible lockfiles and consumer qualification remain mandatory. At approval, Forward permanent unit run 46740217225 and Agent packed-consumer run 46739485178 had passed Linux and Windows, with macOS queued. Publication still requires dispatch of the existing workflow by an authenticated operator.
