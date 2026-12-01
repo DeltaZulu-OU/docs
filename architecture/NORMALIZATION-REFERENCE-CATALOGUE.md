@@ -19,7 +19,7 @@ Use the existing [offline reference tooling](../tools/asim/README.md) for pinned
 
 Classify filters, direct mappings, renames, constants, typed conversions, conditional expressions, static lookups, structured/text extraction, dynamic objects, aliases and projections. Distinguish source extraction (Agent/Parse) from Platform record-local mapping and enrichment under DEC-0005/0006. Do not copy reference parser execution into the server or implement all Kusto operators. Stateful analytics remain outside normalization.
 
-Each candidate mapping records source selector/path and type, canonical target and type, expression or enumeration, source and target versions, missing/invalid/collision behavior, original evidence retention, applicability, component ownership, reference location, compatibility disposition and fixture. Distinguish verified source evidence, inferred mappings and unresolved candidates. No automatic adoption, fabricated values or implicit case folding.
+Each candidate mapping records source selector/path and type, canonical target and type, expression or enumeration, source and target versions, missing/invalid/collision behavior, original evidence retention, applicability, component ownership, reference location, semantic and current-contract conformance disposition and fixture. Distinguish verified source evidence, inferred mappings and unresolved candidates. No automatic adoption, fabricated values or implicit case folding.
 
 ## Authentication first
 
@@ -41,4 +41,4 @@ Start with Windows Security 4624/4625 in an end-to-end Authentication detection 
 
 ## Completion
 
-C10 owns semantic dispositions and conformance, C12 source acquisition/extraction, C14 deterministic regeneration and capability compatibility. C06/C07 consume verified mappings and lineage. No new roadmap IDs, Gold views, wire changes or public field renames are authorized.
+C10 owns semantic dispositions and conformance, C12 source acquisition/extraction, C14 deterministic regeneration and current dependency capability conformance. C06/C07 consume verified mappings and lineage. No new roadmap IDs, Gold views, wire changes or public field renames are authorized.

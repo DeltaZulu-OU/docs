@@ -47,7 +47,7 @@ implementation or change LocalStream retention.
 
 C03/C10/C12 govern typed extraction and Agent integration; C05/C07 govern
 delivery and state recovery; C14 governs reproducible builds, package
-lineage and compatibility; C15 governs mining correctness. Local
+lineage and current-component interoperability; C15 governs mining correctness. DEC-0039 excludes backward compatibility with earlier development versions. Local
 development and CLI references remain useful at pinned revisions.
 See the [component reconciliation report](../reports/2026-11-27-component-documentation-reconciliation.md) for scope and
 limitations.

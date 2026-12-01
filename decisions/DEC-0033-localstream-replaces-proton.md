@@ -37,7 +37,7 @@ A target architecture is not a verified implementation.
 1. **No Proton in the target data-processing or detection path.** Do not
    introduce Proton-dependent ingestion, schema emission, materialised views,
    continuous detections or alert emission. Existing Proton code must be
-   treated as legacy migration work, not evidence that Proton is approved.
+   removed or replaced directly, not maintained as a transitional compatibility path (DEC-0039).
 2. **LocalStream is the node-local durable stream substrate.** Its core owns
    topics, partitions, offsets, independent named subscriptions, retention,
    replay and processor dispatch. It is payload-opaque and independent of

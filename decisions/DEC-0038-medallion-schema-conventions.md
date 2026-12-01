@@ -71,7 +71,7 @@ Validate exact spelling, collisions, source variants, missing/invalid/ambiguous 
 
 ## Consequences
 
-Apply relevant completion criteria to C03, C05, C06, C07, C10, C11, C12 and C14 without new roadmap IDs or priority changes. Physical naming and cross-engine resolution require executable verification before migration.
+Apply relevant completion criteria to C03, C05, C06, C07, C10, C11, C12 and C14 without new roadmap IDs or priority changes. Physical naming and cross-engine resolution require executable verification before implementation and integration.
 
 ## Alternatives rejected
 

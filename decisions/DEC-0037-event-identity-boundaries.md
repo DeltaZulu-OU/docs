@@ -30,7 +30,7 @@ No physical wire property, schema, digest format, source namespace scheme, packa
 
 ## Consequences
 
-C04 distinguishes duplicate acquisition from duplicate delivery only where supported by evidence. C05 verifies propagation and mixed-version behavior. C07 defines alert/evidence keys and historical resolution. C10 separates Gold representation identity from source lineage. C12 verifies input-specific identity capabilities. C14 verifies compatibility and resource cost. These are completion criteria of existing roadmap rows, not a new roadmap.
+C04 distinguishes duplicate acquisition from duplicate delivery only where supported by evidence. C05 verifies current-contract propagation and replay. C07 defines alert/evidence keys and resolution of retained evidence. C10 separates Gold representation identity from source lineage. C12 verifies input-specific identity capabilities. C14 verifies current interoperability and resource cost. These are completion criteria of existing roadmap rows, not a new roadmap.
 
 ## Alternatives rejected
 
@@ -40,8 +40,8 @@ C04 distinguishes duplicate acquisition from duplicate delivery only where suppo
 | Universal content hash as event identity | Identical genuine occurrences can have identical content | — |
 | Require source-stable identity for every input | Some sources lack sufficient occurrence evidence | — |
 | Derive all identity in Platform without preserving edge evidence | Information lost at acquisition cannot be recovered | — |
-| Introduce both new wire identifiers immediately | Consumer requirements and mixed-version compatibility are not established | — |
+| Introduce both new wire identifiers immediately | Current consumer requirements and physical representation are not established; historical compatibility is not required (DEC-0039) | — |
 
 ## Revisit trigger
 
-Reopen if a supported input or consumer cannot preserve evidence within its stated identity scope, if a reproducible replay fixture violates DEC-0030, or if the accepted separation cannot meet measured resource or compatibility requirements.
+Reopen if a supported input or consumer cannot preserve evidence within its stated identity scope, if a reproducible replay fixture violates DEC-0030, or if the accepted separation cannot meet measured resource or current-interoperability requirements.

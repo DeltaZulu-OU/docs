@@ -21,7 +21,7 @@ The wire carries a MessagePack-encoded `ForwardLogBatch` inside `TypedBatch` fra
 
 ## Consequences
 
-MessagePack has no writer-reader schema resolution, so per-record identity (DEC-0002) carries that weight instead. Fleet schema lag becomes a compatibility-window question rather than a resolution-machinery question.
+MessagePack has no writer-reader schema resolution, so per-record identity (DEC-0002) carries that weight instead. Qualify the current producer, consumer and catalogue together. DEC-0039 requires no development-version fleet compatibility window.
 
 ## Alternatives rejected
 

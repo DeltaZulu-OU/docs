@@ -43,8 +43,8 @@ the four currently registered families plus File Event, User Management,
 Registry Event and Audit Event. Web Session and DHCP Event were explicitly
 excluded from the MVP. Together with two existing operational alert views,
 the target comprises ten Gold logical views. Retain existing logical names;
-physical table naming and any compatibility migration are implementation
-work under C10 and C07. The following upstream table and parser names
+physical table naming and current-contract integration are implementation
+work under C10 and C07. DEC-0039 excludes historical compatibility migration. The following upstream table and parser names
 identify references, not DeltaZulu runtime dependencies.
 
 | ASIM family | Upstream normalized table | Upstream unifying parser YAML stems | DeltaZulu KQL view | Current or candidate source coverage |
@@ -68,8 +68,7 @@ unqualified `CanonicalViewDef.Name` as the Kusto table symbol. Do not
 use the historical `*Activity` names, `ASim*Logs` native table names,
 `im*`/`_Im_*` parser names, pluralized names or a new `gold` SQL namespace
 as alternative canonical identifiers. Backing table names are separate
-physical implementation details. Any compatibility alias or rename needs
-explicit migration review.
+physical implementation details. Aliases must have a current semantic purpose; renames require current-system verification, not compatibility migration (DEC-0039).
 
 The first four rows have existing C# declarations and eight declared Silver
 contributors. The last four are approved scope, not implemented contracts;
@@ -81,7 +80,7 @@ One governed logical contract per family serves NRT and durable hunting.
 Persist canonical Gold in DuckLake; expose its query surface without
 creating a second independently maintained schema or executing Sentinel
 parser functions. Alias projection is generated from the same contract;
-any public compatibility name requires explicit migration review.
+public names follow the current canonical contract; obsolete development names need not be supported (DEC-0039).
 
 Preserve existing Bronze and Silver retention, including the nullable
 observed-time policy under DEC-0029. Do not import Microsoft workspace,
@@ -175,7 +174,7 @@ required execution dependencies. No AI component is introduced.
   contributor verify source semantics, event time and provenance. Replay
   and durable persistence remain C05/C07 gates.
 - Schema changes and additional families require reviewed scope and
-  migration evidence. Upstream changes cannot modify the running catalogue.
+  current mapping and conformance evidence. Upstream changes cannot modify the running catalogue.
 
 ## Consequences
 
@@ -186,7 +185,7 @@ becomes reproducible and reviewable. Maintaining multiple external
 reference layers adds reconciliation work, but avoids confusing native
 table layouts with logical schemas. Unsupported source fields remain
 visible gaps rather than fabricated normalized values. No new runtime
-dependency, package publication or automatic schema migration follows
+dependency, package publication or automatic schema change follows
 from this Decision. C10 retains implementation and verification ownership.
 
 ## Alternatives rejected
@@ -205,7 +204,7 @@ from this Decision. C10 retains implementation and verification ownership.
 Reopen when a validated detection or investigation requirement cannot be
 served by the selected families, when a supported source requires a new
 family, or when a pinned ASIM reference change materially alters field
-semantics or compatibility. Changes require source-backed mapping and
+semantics or current conformance. Changes require source-backed mapping and
 test evidence rather than an automatically widened catalogue.
 
 ## References

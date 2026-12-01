@@ -42,7 +42,7 @@ stabilising is a contract *field*, and adding it afterwards is a contract
 *revision*. That argument applies to **seven additional named properties**, not six.
 As of 2026-11-23, `DeltaZulu.Forward` declares all ten properties as optional
 record members; their end-to-end population, persistence, reader semantics and
-version compatibility remain unverified. Declaring fields is not equivalent to
+current producer/consumer interoperability remain unverified; historical development-version interoperability is not required (DEC-0039). Declaring fields is not equivalent to
 fully implementing the contract.
 
 `TimestampOrigin` deserves separate emphasis. DQM calls it the cheapest

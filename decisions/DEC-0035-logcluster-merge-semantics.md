@@ -18,13 +18,13 @@ DeltaZulu.LogCluster has the frequent-anchor mining model of Perl LogCluster, bu
 
 **Unresolved — Proposed.** No default merge mode or heuristic replacement is authorised by this document yet.
 
-The implementation is to expose `none`, `edge`, `variants`, and `all`, with `none` matching the unmerged upstream fixtures. After P6 proves that parity and P7 measures ground-truth accuracy by mode, record a single default and its compatibility impact here. Do not change the shipped default until the Decision is Accepted.
+The implementation is to expose `none`, `edge`, `variants`, and `all`, with `none` matching the unmerged upstream fixtures. After P6 proves that parity and P7 measures ground-truth accuracy by mode, record a single default and its measured accuracy, output and resource impact here. Do not change the shipped default until the Decision is Accepted.
 
 The Decision must also choose one low-diversity rule: at least three distinct variant values, a parser-motif gate, or per-candidate word dependency. It must choose an edge rule: retain the specific candidate and credit support to the general candidate, or require the absorbed word to fit an observed gap envelope. The accepted implementation must keep `up` separate from `down` and `login` separate from `login failed`, while allowing recurring IP values to merge where meaningful.
 
 ## Consequences
 
-Explicit modes separate upstream baseline compatibility from heuristic optimization. Changing the default may alter produced patterns, support distribution, rule executability, or existing downstream snapshots. Additional merge machinery also has time and memory costs. The accepted choice requires versioned CLI documentation, migration guidance, and regression tests.
+Explicit modes separate upstream baseline compatibility from heuristic optimization. Changing the default may alter produced patterns, support distribution, rule executability, or existing downstream snapshots. Additional merge machinery also has time and memory costs. The accepted choice requires accurate current CLI documentation and regression tests. DEC-0039 excludes development-version migration guidance and historical output compatibility.
 
 ## Alternatives rejected
 

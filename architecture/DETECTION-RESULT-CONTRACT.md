@@ -8,7 +8,7 @@ Status: design directions approved by owner 2026-11-26; detailed contract and im
 
 Reuse assigned detection and accepted-version IDs. Derived identities use a versioned, domain-separated, unambiguous canonical encoding and deterministic digest; SHA-256 is the initial candidate. Source identity is distinct from stream position, Gold representation identity, logical result key, immutable result revision and query change identity. The current query change ID includes revision and transaction range offsets and cannot serve as the operational alert key. The candidate correction separates transaction identity from semantic result/change identity: a batch range is execution metadata, not a semantic discriminator. Preserve exact causal evidence separately; do not merely remove offsets and assume that logical versions are invariant under reordered inputs. Preserve DEC-0030 rule-version exclusion and canonical citing source event identities. Verify namespace, multiplicity, ordering, duplicate evidence, null encoding, typed group keys, timestamp precision and collision handling before freezing key formats. A changed evidence set is not automatically a new operational alert.
 
-Under [DEC-0037](../decisions/DEC-0037-event-identity-boundaries.md), distinguish native record, acquisition, source-stable, delivery, batch and stream occurrence identities. Platform resolves canonical source identity at the strongest justified scope and preserves the basis; unresolved upstream identity still permits distinct evidence references. Replay deduplication is scoped to equivalent retained evidence, not arbitrary independent reacquisition. Identity promotion must preserve historical evidence references and reconcile existing alert equivalence without generating duplicates solely because the identity basis changed. Physical Forward representation remains open pending source, consumer and compatibility verification.
+Under [DEC-0037](../decisions/DEC-0037-event-identity-boundaries.md), distinguish native record, acquisition, source-stable, delivery, batch and stream occurrence identities. Platform resolves canonical source identity at the strongest justified scope and preserves the basis; unresolved upstream identity still permits distinct evidence references. Replay deduplication is scoped to equivalent retained evidence, not arbitrary independent reacquisition. Identity promotion within the current contract must preserve retained evidence references and avoid duplicate alerts for equivalent evidence. No reconciliation across obsolete development identity contracts is required (DEC-0039). Physical Forward representation remains open pending source and current-consumer verification.
 
 Recovery determinism (restart preserves committed state and intents),
 semantic replay equivalence (equivalent final results/evidence under the
@@ -181,7 +181,7 @@ encoding of bytes; raw delimiter concatenation is insufficient.
 | guid | Explicit stable byte order, independent of CLR memory layout |
 | dynamic | Defer key support until recursive type, object order, array order, null and numeric semantics are qualified |
 
-Physical tag values, byte order and version migration are not frozen.
+Physical tag values, byte order and format identification are not frozen. DEC-0039 excludes migration of obsolete development encodings.
 Do not reuse Forward wire tags as semantic identity by assumption.
 A default KqlValue or unsupported declared type must be rejected at
 the binding/value boundary. Do not turn a conversion-loss placeholder

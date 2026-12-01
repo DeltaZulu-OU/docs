@@ -1,6 +1,6 @@
 # ASIM-first Gold mapping baseline — source inventory and candidate mappings
 
-**Review:** 2026-11-23. **Status:** source-backed design inventory, NOT an implemented migration or claim of ASIM compliance.
+**Review:** 2026-11-23. **Status:** source-backed design inventory, NOT an implemented mapping or claim of ASIM compliance.
 **Governing Decisions:** Accepted `DEC-0038` (consolidated schema conventions), `DEC-0029` (event time), `DEC-0033` (LocalStream / DuckLake).
 
 **Approved target scope:** [DEC-0034](../decisions/DEC-0034-mvp-asim-tables-and-views.md) selects eight telemetry families plus two operational alert views. The source inventory still covers four existing telemetry contracts. The tester inventory now covers all eight approved families; File Event, User Management, Registry Event and Audit Event are unimplemented mapping candidates. Approval and reference inventory are not source implementation or conformance.
@@ -149,11 +149,11 @@ ASIM enum normalization, mandatory values, role semantics or integration.
 | Authentication | 4624 success and 4625 failure, subject versus target identity, source port as string, NTSTATUS/substatus, Windows logon type to ASIM EventSubType and unknown codes |
 | Common | Missing/invalid source event time must not be silently promoted from ingestion time; mandatory ASIM field presence with provenance; partial mapping must be labeled derived, not ASIM-conformant |
 
-## Acceptance and migration boundaries
+## Acceptance and implementation boundaries
 
 1. For every family, pin a versioned mapping profile and record the complete input-to-output field transformation (including missing/unknown semantics).
 2. Add shared common fields and all conditional companion fields where supported; never fabricate mandatory values when absent. A source that lacks required data remains partially mapped or unsupported.
-3. Preserve existing source evidence and old Gold consumer compatibility through an explicit migration plan; a field rename is a breaking query contract unless aliases/views are managed.
+3. Preserve source evidence and verify the current Gold mapping and all current query consumers after a field rename. Do not retain obsolete aliases or transitional views solely for previous development versions (DEC-0039).
 4. Keep stable event identity, observed event time, null reasons, collection tiers and physical duration ticks unchanged by the ASIM naming decision.
 5. Run real DuckDB conformance and replay tests against fixed fixture data before setting any family to `Verified`.
 

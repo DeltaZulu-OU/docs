@@ -40,7 +40,7 @@ must preserve constituent evidence and extraction lineage; verify
 current parser/profile behavior before claiming support.
 
 The local Rx.Kql profile and workbench engine is not the Platform detection
-language contract. Qualify the pinned package, compatibility shims,
+language contract. Qualify the pinned package, required current dependency adapters,
 resource binding and actual profile execution separately from Platform
 Kusto.Language binding. Local table aliases and schema navigation do not
 establish Gold tables or multi-stream execution. Preserve the historical

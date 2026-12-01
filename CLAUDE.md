@@ -36,6 +36,13 @@ Opaque:   LocalStream, DurableBuffer
 Apps:     Agent, Platform
 Docs:     DeltaZulu-OU/docs — all ADRs, architecture, roadmaps
 
+## Pre-release compatibility
+DEC-0039: no backward compatibility with prior DeltaZulu development versions.
+Replace obsolete contracts directly; retain current interoperability, source evidence,
+crash recovery, external dependency constraints and reproducible qualification.
+Do not add legacy readers, migration paths, dual formats or downgrade support solely
+for development versions.
+
 ## Rule
 Deleting a project, public type, or line of work requires either a status
 note on the governing Decision or a new Decision with status `Rejected`.

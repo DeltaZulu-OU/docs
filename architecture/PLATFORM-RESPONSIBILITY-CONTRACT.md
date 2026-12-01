@@ -56,8 +56,8 @@ management. Keep telemetry transfer separate from management HTTPS.
 Inherited management requirements include pull-based enrollment,
 credential recovery and rotation, policy bundle validation, constrained
 commands, explicit application acknowledgement, health observations,
-bounded retries and rollback. Treat historical TUF signing, expiry,
-rollback protection, tenant isolation and rollout details as
+bounded retries and explicit failure recovery. Historical-version upgrade or downgrade support is not required (DEC-0039). Treat historical TUF signing, expiry,
+anti-rollback security protection, tenant isolation and rollout details as
 qualification requirements under C17, not verified implementation
 or newly Accepted Decisions. Development simulator certificate
 bypass is not a production trust policy.

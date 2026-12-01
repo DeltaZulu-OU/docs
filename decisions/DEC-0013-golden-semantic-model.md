@@ -84,8 +84,7 @@ not a rename of the SQL schema to `gold`. Native Sentinel table names and
 parser function names are external references, not DeltaZulu view names.
 The historical Platform ADR 0007 `*Activity` naming target is superseded
 by DEC-0013 and the approved selection in DEC-0034. This clarification
-preserves existing public names; it does not authorize renaming persisted
-relations or changing query compatibility.
+defines the current logical names. Renames and physical changes require current-contract semantic and integration verification, not historical query compatibility (DEC-0039).
 
 ## Conformance and implementation requirements
 
@@ -123,7 +122,7 @@ been migrated to ASIM or that Microsoft Sentinel integration works.
 | OCSF-derived canonical Gold | Contradicts the selected ASIM-first model and creates an unnecessary competing schema authority | — |
 | Unstructured DeltaZulu-only naming where ASIM already covers the event | Forfeits ASIM's existing normalized vocabulary and portability without a source-specific need | — |
 | Treat every derived mapping as fully ASIM-conformant | Masks missing required fields, incompatible enum values and type semantics | — |
-| Automatically follow upstream ASIM revisions | Changes Gold contracts and potentially detections without an estate version/migration decision | — |
+| Automatically follow upstream ASIM revisions | Changes Gold contracts and potentially detections without an estate semantic and conformance decision | — |
 
 ## Revisit trigger
 
