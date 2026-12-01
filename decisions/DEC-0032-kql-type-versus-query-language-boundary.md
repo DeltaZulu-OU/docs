@@ -60,8 +60,8 @@ they do not mechanically enforce the responsibility boundary.
 
 ## Consequences
 
-The type contract stays small and retains its Kusto.Language 9.2.0–12.4.1
-compatibility requirement (`CON-0006`). Query analysis may evolve in
+The type contract stays small and uses the current exact Kusto.Language
+12.4.1 dependency under CON-0006. DEC-0039 excludes historical development-version compatibility requirements. Query analysis may evolve in
 query-owning components without expanding that contract. The cost is
 continued reliance on Microsoft Kusto semantics and separate validation
 of KQL-to-stream binding, lake query translation and any rewrite.
@@ -83,6 +83,5 @@ declares test failures nor changes `DEC-0003`.
 
 Reopen if a reproducible requirement, with a failing semantic fixture,
 demonstrates that Kusto.Language and the query-owning LocalStream/Platform
-integration cannot provide a required capability. Also reopen the compatibility
-aspect if supported Kusto.Language versions lose their common required API.
+integration cannot provide a required capability. Revisit dependency qualification if a future aligned Kusto.Language version changes the required current API.
 `DEC-0011` is Rejected; no Proton/DuckDB equivalence gate survives as a pending prerequisite.

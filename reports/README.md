@@ -68,3 +68,5 @@ when the answer refuted the premise that motivated the check. Reports are dated 
 [Separate conversion-loss provenance](2026-12-01-conversion-loss-provenance-qualification.md) records the approved Q16 refinement, source parity, candidate qualification and Platform integration evidence.
 
 [Estate conflict corrections](2026-12-01-estate-conflict-corrections.md) records the current consistency review, integrated development-instruction corrections and candidate codec, raw-envelope and evidence fixes.
+
+[Estate branch reconciliation, 1 December 2026](2026-12-01-branch-reconciliation.md) records integrated corrections, pending qualifications, archived experiments and the pinned branch cleanup manifest.
