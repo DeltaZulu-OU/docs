@@ -4,10 +4,10 @@ status: Accepted
 repos: [DeltaZulu.Forward, DeltaZulu.Kql]
 governs:
   types:
-    DeltaZulu.Forward: [ForwardValueNormalizer, ForwardObjectFormatter, ForwardLogBatchCodec]
+    DeltaZulu.Forward: [ForwardValueNormalizer, ForwardObjectFormatter, ForwardLogBatchCodec, ForwardLogRecordCodec]
     DeltaZulu.Kql: [KqlTypes, KqlValue, KqlLossReason]
   paths:
-    DeltaZulu.Forward: [src/DeltaZulu.Forward/ForwardValueNormalizer.cs, src/DeltaZulu.Forward/ForwardObjectFormatter.cs, src/DeltaZulu.Forward/ForwardLogBatchCodec.cs]
+    DeltaZulu.Forward: [src/DeltaZulu.Forward/ForwardValueNormalizer.cs, src/DeltaZulu.Forward/ForwardObjectFormatter.cs, src/DeltaZulu.Forward/ForwardLogBatchCodec.cs, src/DeltaZulu.Forward/ForwardLogRecordCodec.cs]
     DeltaZulu.Kql: [src/DeltaZulu.Kql/KqlTypes.cs]
 cites: [CON-0001, CON-0009, CON-0014, CON-0015]
 supersedes: D3
@@ -21,15 +21,14 @@ Plain MessagePack inference cannot distinguish a `DateTimeOffset` from a `decima
 
 ## Decision
 
-Values are encoded as a two-element array `[tag, payload]` over ten tags. Unmappable values are rejected rather than coerced, passed through, or dropped.
+Values are encoded as a two-element array `[tag, payload]` (or explicit nil). Preserve canonical KQL `int` and `long` separately: the current C03 candidate assigns tag 10 to Int32 alongside tag 1 for Int64. The earlier ten-tag implementation widened Int32 and is not sufficient for independently type-preserving V0 persistence. The candidate wire change is subject to current consumer qualification, not historical compatibility (DEC-0039). Unmappable values are rejected rather than coerced, passed through, or dropped. Do not infer declared KQL types from CLR shapes.
 
 Silent coercion is the mechanism by which type-loss boundaries reappear after being closed. Failing visibly converts a data-quality defect into an engineering defect, which is the kind that gets fixed.
 
 ## Consequences
 
 `DeltaZulu.Kql` implements the conversion half of this Decision as
-`KqlTypes.TryNormalize`, which never throws and never rounds, and reports loss
-through the `KqlLossReason` enumeration. The non-throwing guarantee applies to normal data conversion failures, not invalid API arguments, process resource exhaustion or cancellation. The 1 December dynamic formatter correction retains successful invariant formatting and rejects failed rendering as a typed null with Unrepresentable; it does not define a new dynamic serialization policy. `DeltaZulu.Forward` implements the
+`KqlTypes.TryNormalize`, which reports ordinary conversion failures or retained narrowing through the `KqlLossReason` enumeration. The non-throwing guarantee applies to normal data conversion failures, not invalid API arguments, process resource exhaustion or cancellation. The 1 December dynamic formatter correction retains successful invariant formatting and rejects failed rendering as a typed null with Unrepresentable; it does not define a new dynamic serialization policy. `DeltaZulu.Forward` implements the
 encoding half. Both repositories are governed here because a change to either
 without the other reopens the boundary this Decision closes.
 
@@ -43,7 +42,7 @@ CON-0014 applies: tag 5 is ticks. The former registry microseconds default was t
 
 ### UTC datetime carrier correction — authorised 1 December 2026
 
-The canonical field carrier is UTC System.DateTime (CON-0001). Accept an explicit DateTimeOffset as its UTC instant; accept local DateTime only when the host source timezone establishes an unambiguous in-range instant; reject unspecified, ambiguous, invalid and out-of-range values. Existing rejection granularity remains whole-batch for Forward; do not fabricate provenance or typed nulls. Existing scalar and nested map/array shapes remain unchanged.
+The canonical field carrier is UTC System.DateTime (CON-0001). Accept an explicit DateTimeOffset as its UTC instant; accept local DateTime only when the host source timezone establishes an unambiguous in-range instant; reject unspecified, ambiguous, invalid and out-of-range values. The schema-aware producer records declared conversion failures as typed nulls and retained narrowing as loss provenance; Forward rejects unsupported or invalid carriers that reach the codec. Do not fabricate provenance or typed nulls inside Forward. Preserve container representation; the separately qualified Int32 tag does not establish a new dynamic policy.
 
 Tag 4 uses MessagePack array [4, string], invariant ISO 8601 round-trip text with seven fractional digits and a numeric offset. Corrected writers emit +00:00; readers decode explicit offsets to UTC DateTime with identical ticks. No tag number, MessagePack payload shape, protocol version, timestamp precision or tag 5 change is currently required for correctness. CreatedAt is separate transport provenance: retain DateTimeOffset and normalise to UTC on encode/decode. Text fields are not interpreted as time. These current representations may change without backward compatibility obligations under DEC-0039.
 

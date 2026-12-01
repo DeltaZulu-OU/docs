@@ -39,7 +39,7 @@ giving each decision a number that means one thing estate-wide.
 
 | Record | Authority |
 |---|---|
-| Applicable Constraints | External facts within their stated version and scope; supersede if refuted |
+| Applicable Constraints | Verified external facts within their stated version and scope; supersede if refuted. Current applicability notes may be revised without changing historical facts. |
 | Accepted Decisions | Binding estate policy, subject to explicit supersession |
 | Current architecture | Target contract interpreting Accepted Decisions; candidate sections require approval |
 | Component source and tests | Observed implementation at a pinned revision; tests qualify only their exercised scope |

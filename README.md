@@ -16,7 +16,7 @@ because nothing recorded what would invalidate them.
 
 | Directory | Contents | Mutability |
 |---|---|---|
-| `constraints/` | `CON-NNNN-*.md` — facts about the world | **Immutable.** A constraint that turns out to be false is superseded by a new one, never edited. |
+| `constraints/` | `CON-NNNN-*.md` — facts about the world | Verified factual assertions and dated evidence are immutable; current applicability notes may be updated explicitly. Supersede a refuted fact with a new constraint. |
 | `decisions/` | `DEC-NNNN-*.md` — choices the estate has made | Rewritable. Global numbering across all repos. |
 | `architecture/` | Current target architecture, candidate contracts, historical imports and errata | Current narratives revised in place; dated imports preserved. |
 | `roadmaps/` | One active execution table and historical imported plans | Active table carries a review trigger; imported statuses are historical. |
@@ -65,9 +65,12 @@ the existing roadmap; do not silently rewrite historical evidence.
 
 A **Constraint** is a fact: something true about a dependency, a format, a
 protocol, or a platform, which the estate does not control and cannot vote on.
-`KQL datetime is UTC-only` is a constraint. Constraints are immutable because
-the past tense of a fact does not stop being true — if the world changes, the
-new fact gets a new number and the old one is marked superseded.
+`KQL datetime is UTC-only` is a constraint. Preserve the verified fact and its
+scope, version and dated evidence. A refuted fact is superseded by a new
+constraint. Current applicability and decision-reference notes may be
+updated explicitly when the dependency graph or accepted policy changes;
+do not overwrite historical findings or use a constraint to establish a new
+estate policy. Decisions remain the authority for choices.
 
 A **Decision** is a choice: something the estate could have done differently.
 Decisions cite the Constraints that bound them.

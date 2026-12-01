@@ -66,3 +66,5 @@ when the answer refuted the premise that motivated the check. Reports are dated 
 [Pre-release compatibility reconciliation, 1 December 2026](2026-12-01-pre-release-compatibility-reconciliation.md) records DEC-0039 implementation evidence, residual source inventory and the C03 loss-provenance decision boundary.
 
 [Separate conversion-loss provenance](2026-12-01-conversion-loss-provenance-qualification.md) records the approved Q16 refinement, source parity, candidate qualification and Platform integration evidence.
+
+[Estate conflict corrections](2026-12-01-estate-conflict-corrections.md) records the current consistency review, integrated development-instruction corrections and candidate codec, raw-envelope and evidence fixes.
