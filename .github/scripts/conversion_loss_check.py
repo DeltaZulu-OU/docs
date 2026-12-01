@@ -53,7 +53,7 @@ def compare(enum_source: str, types_source: str, wire_source: str) -> None:
 
     wire = uncomment(wire_source)
     declared_types = names(required(r"loss\.DeclaredType\s+is\s+not\s+\((.*?)\)\s*\)", wire, "Forward declared types"))
-    narrowed = names(required(r'if\s*\(loss\.Reason\s+is\s+("[A-Za-z]\w*")\s*\)', wire, "Forward retained loss"))
+    narrowed = names(required(r'(?m)^\s*if\s*\(loss\.Reason\s+is\s+("[A-Za-z]\w*")\s*\)', wire, "Forward retained loss"))
     failed = names(required(r"else\s+if\s*\(loss\.Reason\s+is\s+(.*?)\)\s*\{", wire, "Forward failed losses"))
     if narrowed != {"Narrowed"} or narrowed & failed:
         raise ValueError("invalid retained/failed conversion-loss separation")
