@@ -23,6 +23,7 @@ implementation status. Historical imports remain preserved as evidence.
 | [PLATFORM-RESPONSIBILITY-CONTRACT.md](PLATFORM-RESPONSIBILITY-CONTRACT.md) | Platform ownership, analytics, governance and management boundaries; legacy wiring qualification open. |
 | [COMPONENT-BOUNDARIES.md](COMPONENT-BOUNDARIES.md) | Parse, LogCluster, LocalStream and DurableBuffer ownership and qualification. |
 | `GOVERNING-DECISIONS.md` | Which Decisions govern which repository, generated from front-matter. |
+| [DEC-0039](../decisions/DEC-0039-pre-release-compatibility-policy.md) | Binding estate-wide pre-release policy: no backward compatibility requirement for previous development versions; current correctness remains mandatory. |
 
 `PIPELINE.md` is left unedited so that historical citations stay stable.
 It is **not** the current processing architecture: its Proton statements are

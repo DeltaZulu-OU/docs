@@ -37,13 +37,13 @@ without the other reopens the boundary this Decision closes.
 
 CON-0014 applies: tag 5 is ticks. The former registry microseconds default was the defect, not the wire; the 1 December correction aligns the metadata default without changing the codec or explicitly declared source units.
 
-### UTC datetime carrier migration — authorised 1 December 2026
+### UTC datetime carrier correction — authorised 1 December 2026
 
 The canonical field carrier is UTC System.DateTime (CON-0001). Accept an explicit DateTimeOffset as its UTC instant; accept local DateTime only when the host source timezone establishes an unambiguous in-range instant; reject unspecified, ambiguous, invalid and out-of-range values. Existing rejection granularity remains whole-batch for Forward; do not fabricate provenance or typed nulls. Existing scalar and nested map/array shapes remain unchanged.
 
-Tag 4 retains the historical wire grammar: MessagePack array [4, string], invariant ISO 8601 round-trip text with seven fractional digits and a numeric offset. Corrected writers emit +00:00 rather than Z, retaining compatibility with the actual published 0.3.1 reader. Corrected readers accept legacy explicit offsets and return UTC DateTime with identical ticks. No tag number, MessagePack payload shape, protocol version, timestamp precision or tag 5 change. CreatedAt is separate transport provenance: retain DateTimeOffset and normalise to UTC on encode/decode. Text fields are not interpreted as time.
+Tag 4 uses MessagePack array [4, string], invariant ISO 8601 round-trip text with seven fractional digits and a numeric offset. Corrected writers emit +00:00; readers decode explicit offsets to UTC DateTime with identical ticks. No tag number, MessagePack payload shape, protocol version, timestamp precision or tag 5 change is currently required for correctness. CreatedAt is separate transport provenance: retain DateTimeOffset and normalise to UTC on encode/decode. Text fields are not interpreted as time. These current representations may change without backward compatibility obligations under DEC-0039.
 
-Historical tag-4 payloads that were produced from unspecified clocks cannot be distinguished from genuinely UTC inputs; do not claim recovery of lost provenance. Backward wire compatibility is not identical CLR behaviour: consumers that cast decoded field objects to DateTimeOffset must be requalified. Existing Agent durable JSON records erase field type distinctions before the wire codec, and require a separately qualified type-preserving persisted-record strategy. Do not infer timestamps from strings. Publication/adoption of new package versions remains separately tracked. See [qualification evidence](../reports/2026-12-01-forward-utc-wire-qualification.md).
+Historical tag-4 payloads that were produced from unspecified clocks cannot be distinguished from genuinely UTC inputs; do not claim recovery of lost provenance. Current consumers must be qualified against the current decoded field carrier; historical consumer compatibility is not required (DEC-0039). Existing Agent durable JSON records erase field type distinctions before the wire codec. Replace their development persistence representation directly with Agent-owned tagged MessagePack V0, without legacy JSON readers, migration or rollback support. Do not infer timestamps from strings. Publication/adoption of new package versions remains separately tracked. The [1 December qualification evidence](../reports/2026-12-01-forward-utc-wire-qualification.md) records historical tests, not continuing compatibility obligations.
 
 ## Alternatives rejected
 
@@ -55,4 +55,4 @@ Historical tag-4 payloads that were produced from unspecified clocks cannot be d
 
 ## Revisit trigger
 
-Any future change to the datetime carrier or tag-4 encoding requires revisiting this Decision and qualifying old/new writers, readers, actual packed consumers and persisted data. The 1 December correction demonstrates that the carrier can change without changing the historical tag-4 wire grammar.
+Any future change to the datetime carrier or tag-4 encoding requires revisiting this Decision and qualifying the current writer, reader, packed consumers and persistence correctness. Under DEC-0039, qualification against obsolete development versions is not required.

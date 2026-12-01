@@ -43,6 +43,16 @@ and candidate mappings are in `architecture/ASIM-GOLD-MAPPING-BASELINE.md`.
 repository. Regenerate it with `python3 .github/scripts/governing_index.py --write`;
 CI checks for drift with `--check`.
 
+## Pre-release compatibility policy
+
+[DEC-0039](decisions/DEC-0039-pre-release-compatibility-policy.md) establishes the
+binding estate-wide rule: **there are no backward compatibility obligations for
+previous DeltaZulu development versions**. Correctness, current-component
+interoperability, durability, source evidence, reproducibility and validation
+remain required. Development-state deletion still requires explicit operational
+authorisation. Dated qualification reports retain historical evidence, not
+current compatibility commitments.
+
 ## Documentation authority and conflict handling
 
 The [architecture authority register](architecture/README.md#authority-and-conflict-handling)

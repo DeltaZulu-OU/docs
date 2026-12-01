@@ -51,7 +51,7 @@ Use PascalCase logical fields, source-independent semantic roles and pinned refe
 
 Preserve exact declared spelling. Generate SQL projections and KQL identifiers from the same contract; respect engine-specific identifier semantics. Use explicit canonical mapping targets, reject ambiguous collisions including case-only collisions where a supported consumer cannot distinguish them. Source lookup follows source-format semantics; case-insensitive lookup requires explicit source mapping and collision behavior. Unknown fields do not automatically become canonical. Use format-aware SQL quoting, JSON access and KQL binding.
 
-One canonical definition per field. Aliases derive from it and declare target, reason, applicability and compatibility lifetime; never conceal differing types, roles or meanings. No duplicate persisted values solely for aliases absent measured approved optimization. Public renames require migration review.
+One canonical definition per field. Aliases derive from it and declare target, reason and applicability; retain them only where currently semantically necessary, not solely for backward compatibility with development versions (DEC-0039). Never conceal differing types, roles or meanings. No duplicate persisted values solely for aliases absent measured approved optimization. Public renames require current-consumer and persisted-evidence impact review, not backward-compatible migration support for development versions (DEC-0039).
 
 ### Normalization
 
@@ -63,11 +63,11 @@ Distinguish absent, null, inapplicable, unsupported, invalid and failed conversi
 
 Maintain a provider-neutral Normalization Reference Catalogue: schema definitions, native structures, source-to-canonical mappings, expressions, enumeration mappings, constraints, validation definitions and fixtures. Microsoft Sentinel is the initial reference provider. Pin revisions, paths, content hashes, parser/schema versions and applicable licenses. Deterministic offline regeneration; external parsers are evidence, not runtime dependencies.
 
-Version logical schemas and mappings independently as needed. Classify additive, corrective and breaking changes by producer, consumer, persistence and detection impact. Renames, type/semantic/enum changes and incompatible null behavior require migration assessment. Preserve historical schema/mapping identities for provenance. No automatic upstream adoption. This decision does not authorize existing relation renames, published contract changes or incompatible wire changes.
+Version logical schemas and mappings independently as needed. Classify additive, corrective and breaking changes by producer, consumer, persistence and detection impact. Renames, type/semantic/enum changes and incompatible null behavior require current-system correctness, consumer and persisted-evidence impact assessment, but no development-version migration or backward compatibility (DEC-0039). Preserve historical schema/mapping identities where needed for evidence provenance, not for legacy consumer support. No automatic upstream adoption. This decision does not itself authorize runtime changes, destructive actions or package publication; breaking changes may be approved without historical compatibility obligations.
 
 ### Verification
 
-Validate exact spelling, collisions, source variants, missing/invalid/ambiguous fields, conversion failures, enumeration mappings, metadata isolation, alias equivalence, version compatibility, identity and evidence preservation and equivalent cross-platform semantics. Authentication is the first conformance family; Windows first implemented contributor, Linux and macOS fixtures inform later contributors. No claim of current conformance.
+Validate exact spelling, collisions, source variants, missing/invalid/ambiguous fields, conversion failures, enumeration mappings, metadata isolation, alias equivalence, current-version interoperability, identity and evidence preservation and equivalent cross-platform semantics. Authentication is the first conformance family; Windows first implemented contributor, Linux and macOS fixtures inform later contributors. No claim of current conformance.
 
 ## Consequences
 

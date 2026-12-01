@@ -120,3 +120,12 @@ These conflicts are documented here rather than editing the frozen archive:
 ## Medallion schema conventions
 
 [DEC-0038](DEC-0038-medallion-schema-conventions.md) is Accepted; it supersedes the schema and naming provisions of DEC-0012, DEC-0013 and DEC-0034 while retaining their remaining requirements and MVP scope.
+
+## Pre-release compatibility
+
+[DEC-0039](DEC-0039-pre-release-compatibility-policy.md) is Accepted and
+applies estate-wide. Previous development versions have no backward
+compatibility guarantees. Existing accepted decisions retain their correctness
+and provenance requirements, but historical binary, wire, persistence,
+schema and rollback compatibility gates are superseded where they exist
+solely for prior development versions. Dated reports remain unchanged.

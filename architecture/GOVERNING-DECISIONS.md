@@ -99,3 +99,4 @@ _No Decision names this repository yet._
 | [`DEC-0023`](../decisions/DEC-0023-completeness-requires-external-canaries.md) | Accepted | Completeness is measured by external canaries, and unmeasurable sources say so |
 | [`DEC-0025`](../decisions/DEC-0025-adjudication-boundary.md) | Proposed | DeltaZulu measures precision, never recall, and splits a miss into its two causes |
 | [`DEC-0026`](../decisions/DEC-0026-nrt-first-scheduled-deferred.md) | Accepted | Phase one builds the NRT path only; scheduled detections are deferred |
+| [`DEC-0039`](../decisions/DEC-0039-pre-release-compatibility-policy.md) | Accepted | No backward compatibility obligations before the first supported release |
