@@ -70,3 +70,5 @@ when the answer refuted the premise that motivated the check. Reports are dated 
 [Estate conflict corrections](2026-12-01-estate-conflict-corrections.md) records the current consistency review, integrated development-instruction corrections and candidate codec, raw-envelope and evidence fixes.
 
 [Estate branch reconciliation, 1 December 2026](2026-12-01-branch-reconciliation.md) records integrated corrections, pending qualifications, archived experiments and the pinned branch cleanup manifest.
+
+[Current Forward adoption and Agent V0 persistence](2026-12-01-current-forward-adoption-and-v0-persistence.md) records branch deletion verification, residual LocalStream review, integrated NRT adapter, Forward release preparation and the V0 candidate.
