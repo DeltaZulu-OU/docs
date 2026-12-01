@@ -62,3 +62,5 @@ when the answer refuted the premise that motivated the check. Reports are dated 
 [Dependency compatibility qualification](2026-11-28-dependency-compatibility-qualification.md) records advisory verification and corrective test gates.
 
 [DuckDB conversion qualification and deferred precision findings](2026-11-28-duckdb-conversion-qualification.md) records pinned provider source, Windows regression evidence and the owner's deferral of further precision workarounds.
+
+[Pre-release compatibility reconciliation, 1 December 2026](2026-12-01-pre-release-compatibility-reconciliation.md) records DEC-0039 implementation evidence, residual source inventory and the C03 loss-provenance decision boundary.
