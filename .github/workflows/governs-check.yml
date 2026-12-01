@@ -74,3 +74,6 @@ jobs:
 
       - name: Check ASIM Gold inventory against Platform C# source
         run: python3 .github/scripts/gold_inventory_check.py --root .governed
+
+      - name: Check conversion-loss projection against current Kql source
+        run: python3 .github/scripts/conversion_loss_check.py --root .governed

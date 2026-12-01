@@ -4,10 +4,10 @@ status: Accepted
 repos: [DeltaZulu.Forward, DeltaZulu.Kql]
 governs:
   types:
-    DeltaZulu.Forward: [ForwardValueNormalizer, ForwardObjectFormatter, ForwardLogBatchCodec, ForwardLogRecordCodec]
+    DeltaZulu.Forward: [ForwardValueNormalizer, ForwardObjectFormatter, ForwardLogBatchCodec, ForwardLogRecordCodec, ForwardConversionLoss, ForwardConversionLossValidator]
     DeltaZulu.Kql: [KqlTypes, KqlValue, KqlLossReason]
   paths:
-    DeltaZulu.Forward: [src/DeltaZulu.Forward/ForwardValueNormalizer.cs, src/DeltaZulu.Forward/ForwardObjectFormatter.cs, src/DeltaZulu.Forward/ForwardLogBatchCodec.cs, src/DeltaZulu.Forward/ForwardLogRecordCodec.cs]
+    DeltaZulu.Forward: [src/DeltaZulu.Forward/ForwardValueNormalizer.cs, src/DeltaZulu.Forward/ForwardObjectFormatter.cs, src/DeltaZulu.Forward/ForwardLogBatchCodec.cs, src/DeltaZulu.Forward/ForwardLogRecordCodec.cs, src/DeltaZulu.Forward/ForwardConversionLoss.cs]
     DeltaZulu.Kql: [src/DeltaZulu.Kql/KqlTypes.cs]
 cites: [CON-0001, CON-0009, CON-0014, CON-0015]
 supersedes: D3
@@ -21,7 +21,7 @@ Plain MessagePack inference cannot distinguish a `DateTimeOffset` from a `decima
 
 ## Decision
 
-Values are encoded as a two-element array `[tag, payload]` (or explicit nil). Preserve canonical KQL `int` and `long` separately: the current C03 candidate assigns tag 10 to Int32 alongside tag 1 for Int64. The earlier ten-tag implementation widened Int32 and is not sufficient for independently type-preserving V0 persistence. The candidate wire change is subject to current consumer qualification, not historical compatibility (DEC-0039). Unmappable values are rejected rather than coerced, passed through, or dropped. Do not infer declared KQL types from CLR shapes.
+Values are encoded as a two-element array `[tag, payload]` (or explicit nil). Preserve canonical KQL `int` and `long` separately: the current C03 source assigns tag 10 to Int32 alongside tag 1 for Int64. The earlier ten-tag implementation widened Int32 and is not sufficient for independently type-preserving V0 persistence. Forward integrated the corrected source at c6eb7eb9 after three-host qualification; current packed-consumer adoption remains required, not historical compatibility (DEC-0039). Unmappable values are rejected rather than coerced, passed through, or dropped. Do not infer declared KQL types from CLR shapes.
 
 Silent coercion is the mechanism by which type-loss boundaries reappear after being closed. Failing visibly converts a data-quality defect into an engineering defect, which is the kind that gets fixed.
 

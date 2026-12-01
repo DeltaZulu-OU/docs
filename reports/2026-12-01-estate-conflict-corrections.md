@@ -40,3 +40,7 @@ These code changes remain isolated on their qualification branches until full re
 - C08: finish current Forward governance declarations after integration and remaining active-document navigation audit (CR17/19). Do not alter historical imports.
 - C15: Platform asynchronous LogCluster execution remains unimplemented; DEC-0035 remains Proposed.
 - No new dynamic representation, DuckDB precision policy, source identity semantics or unsupported external dependency contract has been decided.
+
+## Subsequent evidence — same corrective pass
+
+Forward candidate [46696137887](https://github.com/DeltaZulu-OU/DeltaZulu.Forward/actions/runs/46696137887) passed Linux, Windows and macOS. Integrated source at [c6eb7eb9](https://github.com/DeltaZulu-OU/DeltaZulu.Forward/commit/c6eb7eb973e4eb47e4b8b1d7c2b54d63b26c5f65) with the temporary workflow trigger removed; the tree was compared blob-for-blob against the qualified candidate. Permanent default-branch CI and current-package adoption are distinct gates. The current Forward codec and conversion-loss validator are now listed in DEC-0003 governance. A permanent source-shape parity guard in central governance checks the current Kql loss enum and carrier catalogue against Forward's explicit reason/type projection; executable packed-consumer conformance remains open.
