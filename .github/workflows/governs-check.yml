@@ -9,7 +9,7 @@ name: governs-check
 
 on:
   push:
-    branches: [master]
+    branches: [master, docs/forward-utc-wire-qualification]
   pull_request:
   schedule:
     # Weekly: code can be deleted in another repository without anything

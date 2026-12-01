@@ -4,12 +4,12 @@ status: Accepted
 repos: [DeltaZulu.Forward, DeltaZulu.Kql]
 governs:
   types:
-    DeltaZulu.Forward: [ForwardValueNormalizer, ForwardObjectFormatter]
+    DeltaZulu.Forward: [ForwardValueNormalizer, ForwardObjectFormatter, ForwardLogBatchCodec]
     DeltaZulu.Kql: [KqlTypes, KqlValue, KqlLossReason]
   paths:
-    DeltaZulu.Forward: [src/DeltaZulu.Forward/ForwardValueNormalizer.cs]
+    DeltaZulu.Forward: [src/DeltaZulu.Forward/ForwardValueNormalizer.cs, src/DeltaZulu.Forward/ForwardObjectFormatter.cs, src/DeltaZulu.Forward/ForwardLogBatchCodec.cs]
     DeltaZulu.Kql: [src/DeltaZulu.Kql/KqlTypes.cs]
-cites: [CON-0009, CON-0014, CON-0015]
+cites: [CON-0001, CON-0009, CON-0014, CON-0015]
 supersedes: D3
 ---
 
@@ -37,6 +37,14 @@ without the other reopens the boundary this Decision closes.
 
 CON-0014 applies: tag 5 is ticks. The former registry microseconds default was the defect, not the wire; the 1 December correction aligns the metadata default without changing the codec or explicitly declared source units.
 
+### UTC datetime carrier migration — authorised 1 December 2026
+
+The canonical field carrier is UTC System.DateTime (CON-0001). Accept an explicit DateTimeOffset as its UTC instant; accept local DateTime only when the host source timezone establishes an unambiguous in-range instant; reject unspecified, ambiguous, invalid and out-of-range values. Existing rejection granularity remains whole-batch for Forward; do not fabricate provenance or typed nulls. Existing scalar and nested map/array shapes remain unchanged.
+
+Tag 4 retains the historical wire grammar: MessagePack array [4, string], invariant ISO 8601 round-trip text with seven fractional digits and a numeric offset. Corrected writers emit +00:00 rather than Z, retaining compatibility with the actual published 0.3.1 reader. Corrected readers accept legacy explicit offsets and return UTC DateTime with identical ticks. No tag number, MessagePack payload shape, protocol version, timestamp precision or tag 5 change. CreatedAt is separate transport provenance: retain DateTimeOffset and normalise to UTC on encode/decode. Text fields are not interpreted as time.
+
+Historical tag-4 payloads that were produced from unspecified clocks cannot be distinguished from genuinely UTC inputs; do not claim recovery of lost provenance. Backward wire compatibility is not identical CLR behaviour: consumers that cast decoded field objects to DateTimeOffset must be requalified. Existing Agent durable JSON records erase field type distinctions before the wire codec, and require a separately qualified type-preserving persisted-record strategy. Do not infer timestamps from strings. Publication/adoption of new package versions remains separately tracked. See [qualification evidence](../reports/2026-12-01-forward-utc-wire-qualification.md).
+
 ## Alternatives rejected
 
 | Alternative | Why not | Constraint it failed |
@@ -47,4 +55,4 @@ CON-0014 applies: tag 5 is ticks. The former registry microseconds default was t
 
 ## Revisit trigger
 
-If the carrier for `datetime` changes, tag 4's encoding changes with it — this Decision must be amended alongside, not after.
+Any future change to the datetime carrier or tag-4 encoding requires revisiting this Decision and qualifying old/new writers, readers, actual packed consumers and persisted data. The 1 December correction demonstrates that the carrier can change without changing the historical tag-4 wire grammar.

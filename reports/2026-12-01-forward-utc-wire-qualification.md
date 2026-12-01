@@ -1,0 +1,29 @@
+# Forward UTC wire qualification — 1 December 2026
+
+## Scope
+
+Owner approved the C03 UTC datetime field-carrier correction and backward-compatible wire migration. Preserve the existing tag and payload shape, source evidence, precision, transport metadata type and other scalar tags. No new dynamic policy, DuckDB precision representation or persisted-buffer contract change authorised. The published package remains immutable.
+
+Baseline Forward `4f1f25b8d12e1f23ada70f8d96eae9b99db0eeb2`; Agent `9f703d30aafa938206daa3173b6d5571ea2e8807`. The [regression-first run 46659919353](https://github.com/DeltaZulu-OU/DeltaZulu.Forward/actions/runs/46659919353) reproduced on Ubuntu DateTimeOffset field carrier, unspecified DateTime accepted, and nonzero metadata offsets. Other baseline jobs superseded. [Correction run 46660165047](https://github.com/DeltaZulu-OU/DeltaZulu.Forward/actions/runs/46660165047) passed all three hosts. Local conversion rejects ambiguous, invalid, unspecified and out-of-range values rather than using a silent default or clamping. UTC DateTime and DateTimeOffset inputs preserve exact UTC ticks, including bounds. Batch and record CreatedAt remain DateTimeOffset with zero offset. Typed temporal values in existing nested containers normalise; literal strings remain literal.
+
+## Wire compatibility and candidate package
+
+Tag 4 remains [4, string] in the existing MessagePack grammar. Invariant round-trip representation retains seven fractional digits and explicit numeric offset; new writer emits +00:00, new reader parses numeric offsets to UTC DateTime. Old readers receive the same instant as DateTimeOffset. No protocol version or tag 5 change, no wire rounding. Legacy offset text normalises without host-local interpretation. Historical unspecified times written as UTC cannot be distinguished from valid UTC values from wire bytes.
+
+[Unit test run 46660578369](https://github.com/DeltaZulu-OU/DeltaZulu.Forward/actions/runs/46660578369), candidate `b97787483cd7a68837d08c674ddbf7ae83f02e40`: 89 tests per Linux, Windows and macOS, plus 24 codec tests per Linux/macOS under America/New_York; no failures/skips. Actual [packed compatibility run 46660579025](https://github.com/DeltaZulu-OU/DeltaZulu.Forward/actions/runs/46660579025): all four jobs passed. Separate executable processes loaded published Forward 0.3.1 (MessagePack pinned 3.1.12) or isolated 0.4.0-qualification. On every host, old→old, old→new, new→old, new→new and old→new→old relay succeeded. Five complete records per exchange included positive/negative offsets, UTC min/max via +/-14-hour offsets, submicrosecond value, nested timestamps, raw strings, negative one-tick duration, decimal and null. Batch/record identity, UTC ticks, expected CLR carrier and offsets verified. Agent full regression at pinned source consumed the identical archive bytes, with 1,015 passes, two expected skips, zero failures, and 33 clear configured-source project/host vulnerability audits. SHA-256:
+
+| Archive | SHA-256 |
+| --- | --- |
+| Published DeltaZulu.Forward 0.3.1 | `6e751bc8a287ad2ac74bf74247e1baccd8feae299dd964a70039259e1312be73` |
+| Initial isolated candidate | `c0c1d25a8cf0afd0ad2b728b4979488960912665253db04b0421af9ae272f1b3` |
+| Final isolated candidate with null-batch hardening | `f545172cc4ae74b8f7786bd4bcf4290a99ceedfe28880d49aa187c328a89a9e9` |
+
+Final candidate `b0c5f55c50cc96d5356c9977ba162372badba72f` adds explicit rejection of nil batch, nil collection and nil records with MessagePackSerializationException before metadata normalization. [Final unit tests 46661199715](https://github.com/DeltaZulu-OU/DeltaZulu.Forward/actions/runs/46661199715) passed three hosts with 90 tests per host plus 48 timezone-specific executions. [Final packed qualification 46661199903](https://github.com/DeltaZulu-OU/DeltaZulu.Forward/actions/runs/46661199903) repeats exact archive, old/new and Agent regression checks. Integration status to be recorded after final run passes.
+
+## Consumer and persisted-data boundaries
+
+The decoded field object type changes (DateTimeOffset to DateTime), not the CLR type of the record/batch metadata or public codec method signatures. Existing Agent source uses a dictionary of decoded field objects and no direct cast of tag-4 field values was found in the ForwarderInput/Transport path. The full actual packed regression establishes that scope, not arbitrary external consumer compatibility. Forward 0.3.1 remains published unchanged, Agent's current pin and MessagePack mitigation retained; a distinct release/adoption requires actual-feed qualification.
+
+Source inspection identifies a separate existing type-fidelity gap: Agent `ForwarderDeliveryRecordSerializer` writes untagged JSON to DurableBuffer, `NdjsonObjectConverter.Read` returns JsonElement, `ForwardFieldValueNormalizer.NormalizeJsonElement` reformats timestamp-shaped strings using TryGetDateTimeOffset and sends a string, not a typed timestamp. A genuine typed timestamp and an ordinary string with identical JSON text cannot be distinguished once the CLR type discriminator is discarded. Do not guess which historical field was a timestamp. This is a source-level finding, not a claimed crash/replay or end-to-end qualification. A separately authorised persisted-record type-fidelity correction must preserve legacy read/replay, raw evidence and rollback semantics; no persisted data was rewritten. New codec correctness alone does not establish that the current buffered Agent output produces tag 4 for typed temporal inputs.
+
+No new package published, no incompatible protocol or persisted-format migration, no new precision/rounding policy, no new dynamic representation, no issues or PRs. C03 remains partial pending actual package adoption, durable type fidelity, provenance and other previously gated requirements.
