@@ -64,3 +64,5 @@ when the answer refuted the premise that motivated the check. Reports are dated 
 [DuckDB conversion qualification and deferred precision findings](2026-11-28-duckdb-conversion-qualification.md) records pinned provider source, Windows regression evidence and the owner's deferral of further precision workarounds.
 
 [Pre-release compatibility reconciliation, 1 December 2026](2026-12-01-pre-release-compatibility-reconciliation.md) records DEC-0039 implementation evidence, residual source inventory and the C03 loss-provenance decision boundary.
+
+[Separate conversion-loss provenance](2026-12-01-conversion-loss-provenance-qualification.md) records the approved Q16 refinement, source parity, candidate qualification and Platform integration evidence.
