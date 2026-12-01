@@ -29,13 +29,13 @@ Silent coercion is the mechanism by which type-loss boundaries reappear after be
 
 `DeltaZulu.Kql` implements the conversion half of this Decision as
 `KqlTypes.TryNormalize`, which never throws and never rounds, and reports loss
-through the `KqlLossReason` enumeration. `DeltaZulu.Forward` implements the
+through the `KqlLossReason` enumeration. The non-throwing guarantee applies to normal data conversion failures, not invalid API arguments, process resource exhaustion or cancellation. The 1 December dynamic formatter correction retains successful invariant formatting and rejects failed rendering as a typed null with Unrepresentable; it does not define a new dynamic serialization policy. `DeltaZulu.Forward` implements the
 encoding half. Both repositories are governed here because a change to either
 without the other reopens the boundary this Decision closes.
 
 **Refined, not reversed, by the per-field policy.** Rejecting the whole batch with a `NotSupportedException` and rejecting a single field with a typed null plus a `KqlLossReason` both refuse to coerce; they differ only in blast radius. The per-field form is preferred because it preserves the rest of the record. Anyone reading the narrowing as an overturn of reject-not-coerce has read it wrongly.
 
-CON-0014 applies: tag 5 is ticks, and the registry's microseconds default is the defect, not the wire.
+CON-0014 applies: tag 5 is ticks. The former registry microseconds default was the defect, not the wire; the 1 December correction aligns the metadata default without changing the codec or explicitly declared source units.
 
 ## Alternatives rejected
 

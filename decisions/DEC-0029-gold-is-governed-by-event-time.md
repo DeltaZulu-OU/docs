@@ -46,6 +46,10 @@ records from event-time detection, ordering, correlation and watermark
 advancement. They remain available for evidence inspection. A later arrival
 with a valid source timestamp retains that observed instant.
 
+### UTC storage clarification — approved 1 December 2026
+
+All interpreted stored instants are UTC; local-time conversion is a consumer/query presentation concern. Preserve raw evidence, including original offset-bearing text, and keep ingest time distinct. A commit that does not update temporal progress must preserve the previous complete watermark snapshot. This does not authorize a new reset policy, future-time plausibility threshold or production detection implementation before the existing joint approval gates.
+
 ## Consequences
 
 - A source with a broken or absent clock degrades detection rather than ingest.
