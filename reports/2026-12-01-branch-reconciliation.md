@@ -27,7 +27,7 @@ Source trees were compared against qualified candidates with only branch-specifi
 
 ## Branch cleanup manifest
 
-At this snapshot 104 remaining non-default refs are deletion candidates, 7 retained (including two archive refs); 12 obsolete bot refs already absent. Treat the manifest as a pinned review snapshot, not an instruction to delete changed or newly created refs. Before deletion verify the default branch contains the reviewed head, the target branch still points to the exact recorded SHA, no open PR uses it, and any archive reference retains its exact commit. Use force-with-lease for deletion, never force-delete a changed ref. Do not delete the default branch or archives. Original reports and CI links preserve historical qualification evidence.
+At this updated snapshot 105 remaining non-default refs are deletion candidates, 6 retained (including two archive refs); 12 obsolete bot refs already absent. Treat the manifest as a pinned review snapshot, not an instruction to delete changed or newly created refs. Before deletion verify the default branch contains the reviewed head, the target branch still points to the exact recorded SHA, no open PR uses it, and any archive reference retains its exact commit. Use force-with-lease for deletion, never force-delete a changed ref. Do not delete the default branch or archives. Original reports and CI links preserve historical qualification evidence.
 
 | Repository | Delete candidates | Retain |
 |---|---:|---:|
@@ -36,12 +36,12 @@ At this snapshot 104 remaining non-default refs are deletion candidates, 7 retai
 | DeltaZulu-OU/DeltaZulu.Forward | 7 | 0 |
 | DeltaZulu-OU/DeltaZulu.Parse | 4 | 0 |
 | DeltaZulu-OU/DeltaZulu.DurableBuffer | 6 | 0 |
-| DeltaZulu-OU/DeltaZulu.LocalStream | 11 | 2 |
+| DeltaZulu-OU/DeltaZulu.LocalStream | 12 | 1 |
 | DeltaZulu-OU/DeltaZulu.LogCluster | 10 | 0 |
 | DeltaZulu-OU/DeltaZulu.Agent | 14 | 2 |
 | DeltaZulu-OU/DeltaZulu.Platform | 15 | 2 |
 | DeltaZulu-OU/RxKql | 2 | 0 |
-| Total | 104 | 7 |
+| Total | 105 | 6 |
 
 The structured manifest below records reviewed branch identities for an external authenticated Git client. No live branch deletion is performed by this document.
 
@@ -306,7 +306,7 @@ The structured manifest below records reviewed branch identities for an external
     {
       "repository": "DeltaZulu-OU/DeltaZulu.LocalStream",
       "default_branch": "main",
-      "reviewed_head": "db835eea5da21856805bdfca8791fc0cbdfbd638",
+      "reviewed_head": "65456b2be3e6ef42b828fc4c80a74c5e81443e45",
       "delete": [
         {
           "branch": "build/align-sdk-setup",
@@ -323,6 +323,10 @@ The structured manifest below records reviewed branch identities for an external
         {
           "branch": "build/update-test-dependencies",
           "sha": "a293c4bb6f023797405b855f5870c449554e30f1"
+        },
+        {
+          "branch": "fix/atomic-topic-capacity",
+          "sha": "b4ad60fc248f0fe3044993c0e1da54cb8a5da834"
         },
         {
           "branch": "fix/checkpoint-storage-integrity",
@@ -357,10 +361,6 @@ The structured manifest below records reviewed branch identities for an external
         {
           "branch": "claude/extract-kql-relational-ast-nsi1g4",
           "sha": "0f1c9ba773ba6d10b3eb03effe6206360528521b"
-        },
-        {
-          "branch": "fix/atomic-topic-capacity",
-          "sha": "b4ad60fc248f0fe3044993c0e1da54cb8a5da834"
         }
       ]
     },
@@ -582,3 +582,9 @@ The structured manifest below records reviewed branch identities for an external
   ]
 }
 ```
+
+## Subsequent evidence — same execution pass
+
+LocalStream exact-byte capacity qualification [46718086952](https://github.com/DeltaZulu-OU/DeltaZulu.LocalStream/actions/runs/46718086952) passed Linux, Windows and macOS. Integrated unchanged source at [65456b2b](https://github.com/DeltaZulu-OU/DeltaZulu.LocalStream/commit/65456b2be3e6ef42b828fc4c80a74c5e81443e45), excluding the temporary trigger; manifest now includes its qualified branch. The historical LocalStream branch remains retained for the unresolved directory/ancestor metadata durability and retention-liveness review rather than merging best-effort native synchronization. Current capped admission is strict for framed segment bytes under the single-host gate; capped writes stop after a storage fault until recovery. This is not a full filesystem/power-loss guarantee.
+
+Agent permanent [46716180134](https://github.com/DeltaZulu-OU/DeltaZulu.Agent/actions/runs/46716180134) passed Linux/Windows; cancelled macOS job rerun requested. Rebased packed Agent qualification [46718442414](https://github.com/DeltaZulu-OU/DeltaZulu.Agent/actions/runs/46718442414) pack, Linux and Windows passed; macOS queued. Platform NRT candidate Linux/Windows passed; macOS queued. No unqualified default-branch merge or publication. Central [governance 46719143538](https://github.com/DeltaZulu-OU/docs/actions/runs/46719143538) passed the earlier reconciliation snapshot.
