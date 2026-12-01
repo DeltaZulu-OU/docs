@@ -21,7 +21,7 @@ It is owned by the type-contract catalogue. **Do not modify it.**
 `KqlLossReason` answers a different question — *why could this value not be
 represented* — a **conversion**-time fact. Its members are
 `None, OutOfRange, Narrowed, Unrepresentable, Malformed`, and it is owned by
-`DeltaZulu.Kql`.
+`DeltaZulu.Kql`. `Narrowed` may describe a retained non-null value rather than a failure to produce a value. The 1 December 2026 owner clarification (DEC-0039 / Q16) requires a separate sparse conversion-loss representation in Forward with the canonical reason identifier and declared type. No conversion loss may be translated into a collection-absence code. No independent conversion-loss taxonomy or Kusto parser dependency in Forward is needed.
 
 ## Consequences
 

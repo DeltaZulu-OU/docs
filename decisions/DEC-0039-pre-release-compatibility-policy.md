@@ -33,7 +33,7 @@ Changes across components must update consumers, tests and central documentation
 - Use Agent-owned format identification and version **V0** for tagged MessagePack individual persisted records; Forward supplies the shared codec, not the persistence envelope.
 - Do not implement legacy JSON read/replay, mixed-format recovery, a reader-first migration, writer activation toggles or dual writing. Remove obsolete development persistence mechanisms in the authorised implementation work.
 - Preserve original evidence. On structural parsing failure use the approved raw-only fallback through normal durable delivery; operational failures and corrupt persistence remain explicit failures.
-- Map scalar conversion loss reasons between existing Kql and Forward contracts; use sparse additional provenance where required. No silent loss, type inference or new independent loss-reason enum.
+- Keep collection absence and scalar conversion loss separate (owner-approved 1 December 2026, Q16 refinement; CON-0015). Preserve `ForwardNullReason` exclusively for collection absence. Carry the existing `KqlLossReason` semantics in sparse conversion-loss provenance with the declared KQL type. `None` is not a loss entry; `Narrowed` retains a value, while `OutOfRange`, `Unrepresentable` and `Malformed` require an explicit typed null. Do not infer either the reason or the declared type, map conversion loss to collection codes, add a third reason taxonomy or introduce a Kusto parser dependency into Forward.
 - Unparsed records can be analysed asynchronously on Platform by LogCluster for **operator-reviewed** parser suggestions; Agent does not perform inline mining.
 - Datetime precision and dynamic semantic representation remain deferred. This policy does not settle either.
 

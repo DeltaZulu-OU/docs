@@ -35,6 +35,10 @@ without the other reopens the boundary this Decision closes.
 
 **Refined, not reversed, by the per-field policy.** Rejecting the whole batch with a `NotSupportedException` and rejecting a single field with a typed null plus a `KqlLossReason` both refuse to coerce; they differ only in blast radius. The per-field form is preferred because it preserves the rest of the record. Anyone reading the narrowing as an overturn of reject-not-coerce has read it wrongly.
 
+### Conversion-loss provenance — owner-approved 1 December 2026
+
+Collection-absence provenance (`ForwardNullReason`, CON-0015) and scalar conversion-loss provenance (`KqlLossReason`) are independent. Producers at the schema-aware normalization boundary supply the canonical Kql reason and declared type; Forward validates and transports the evidence but does not infer a type or perform a replacement semantic conversion. A sparse conversion-loss map is keyed by exact field name; absent and empty maps are distinguishable. Use the existing Kql reason names as wire identifiers, not a third enum or a new dependency on the Kusto parser. `None` has no entry. `Narrowed` carries a value; `OutOfRange`, `Unrepresentable` and `Malformed` carry explicit null fields with the declared type in provenance. Unknown reasons, unknown declared scalar types and inconsistent loss/value pairs are rejected by both current record and batch codecs. This does not change ordinary tagged nulls, authorize new dynamic/precision semantics or convert corrupt persisted records into raw fallback.
+
 CON-0014 applies: tag 5 is ticks. The former registry microseconds default was the defect, not the wire; the 1 December correction aligns the metadata default without changing the codec or explicitly declared source units.
 
 ### UTC datetime carrier correction — authorised 1 December 2026
