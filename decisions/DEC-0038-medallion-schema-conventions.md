@@ -59,6 +59,10 @@ Deterministic, versioned, traceable record-local contributors may use direct ass
 
 Distinguish absent, null, inapplicable, unsupported, invalid and failed conversion where representable. No invented empty string, zero, false, ingest time or identifier substitutes. Preserve null/loss reasons. DEC-0029 governs observed time; DEC-0037 governs identity. Logical types are independent of wire and database representation; generate projections from catalogue, honor UTC, duration ticks and loss contracts, diagnose unknown types rather than silently coercing to string.
 
+### Endpoint schema and query refinements (3 December 2026)
+
+Native schemas and parser rules establish applicable source field declarations; receiving profiles must follow DEC-0003's compatibility and conflict policy. PreserveOriginalFieldNames remains binding for authoritative output. Direct query aliases do not establish another canonical mapping authority. Native facts and required original evidence are preserved separately from derived information under DEC-0005 and DEC-0037. Qualify actual native carriers against production-supplied schemas, including WindowsEventLog.Native, WindowsEtw.Native, LinuxSyslog.Native and LinuxAuditd.AssembledEvent. No new wire property or physical datetime/dynamic representation follows from these requirements.
+
 ### Reference catalogue and evolution
 
 Maintain a provider-neutral Normalization Reference Catalogue: schema definitions, native structures, source-to-canonical mappings, expressions, enumeration mappings, constraints, validation definitions and fixtures. Microsoft Sentinel is the initial reference provider. Pin revisions, paths, content hashes, parser/schema versions and applicable licenses. Deterministic offline regeneration; external parsers are evidence, not runtime dependencies.

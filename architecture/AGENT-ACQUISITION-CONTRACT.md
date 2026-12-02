@@ -47,6 +47,20 @@ establish Gold tables or multi-stream execution. Preserve the historical
 resource catalogue, CLI discovery, daemon/workbench parity and schema
 fixtures as C12/C13 candidates pending source verification.
 
+## Production profile semantics and evidence (owner-approved 3 December 2026)
+
+The governing refinements are recorded in DEC-0003 (receiving-schema compatibility), DEC-0005 (original evidence and derived information), DEC-0008 (qualified production scope), DEC-0016 (provenance), DEC-0032 (RxKql maintenance), DEC-0037 (identity) and DEC-0038 (schema and exact naming). These are accepted target requirements, not runtime conformance.
+
+Native contracts and parser rules declare applicable field types; Kql owns their representation. Compatible incoming typed values and provenance are validated and preserved, including previous failures and narrowing. With no receiving declaration, retain the incoming value and provenance. Reject static profile conflicts before activation; diagnose runtime conflicts, retain original evidence, and do not execute against a false schema. Invalid wire records remain rejected. Verify native carriers against the automatically supplied WindowsEventLog.Native, WindowsEtw.Native, LinuxSyslog.Native and LinuxAuditd.AssembledEvent schemas. The conflict retention/accounting route is an open implementation obligation.
+
+For transmitted events retain the original acquisition representation independently of normalized fields or projection. Successful extraction and scalar conversion failure both retain original evidence; structural extraction failure uses raw-only fallback. Record unavailable original representations accurately. Do not substitute fallback for corrupt persistence. Preserve native facts, authoritative extraction and acquisition identity; direct selection and aliases are query representations, and newly derived values must be distinguishable and non-destructive. Preserve exact authoritative field names. Neither aliases nor derived values establish canonical mapping or new acquisitions. No redundant full-record duplication, mandatory prefix or new wire envelope is implied.
+
+Production profiles execute only explicitly qualified row-local filtering, scalar expressions, selection, aliases and non-destructive derived fields. Exclude aggregates, joins, windows and multi-row ordering; production detection is Platform-owned. Diagnose unsupported operations and unavailable lineage before activation where possible. Qualify actual row association and source provenance through chains of expressions and Forward round trips. Interactive workbench support is separately qualified under C13. Stateful acquisition enrichment remains unconditional before transmission filtering.
+
+Keep known Forward provenance across boundaries, including tier, matrix version, timestamp origin, parser identity/version/hash/location, origin Agent, hop count, conversion losses and collection-absence reasons. Qualify hop semantics and preserve unreported, empty and populated maps; do not fabricate unknowns. Incomplete provenance does not alone prevent retention. Derived fields do not inherit unrelated source reasons. Account explicitly for conflicts, conversion failures, extraction failures, operational failures and declared filter drops.
+
+RxKql modernisation is closed; demonstrated semantic fixes belong at their origin, with failing and passing regressions and current-consumer qualification. Null, missing and empty-string semantics must respect declared scalar types. UTC storage remains required; physical datetime precision and dynamic representation decisions remain unresolved. No release, new operator, new engine or attestation mechanism is approved here.
+
 ## Coverage and management
 
 Agent emits bounded source health, collection, filter and delivery facts;

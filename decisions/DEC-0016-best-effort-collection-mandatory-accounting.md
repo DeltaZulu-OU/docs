@@ -29,6 +29,10 @@ The matrix must be versioned: a row written under version 3 must be interpreted 
 
 **Implementation status (source check 2026-11-23): partial, not demonstrated end to end.** `DeltaZulu.Forward` already declares `ForwardCollectionTier`, `ForwardNullReason`, `CollectionTier`, `NullReasons` and `MatrixVersion` in its record contract. That refutes the earlier claim that no repository carries the tier or null-reason enums. It does **not** establish that every Gold record persists these fields, or that a versioned tier-by-field availability matrix is implemented and enforced. Those remain verification requirements; this Decision remains `Accepted`.
 
+### Preservation of known and unknown provenance — owner-approved 3 December 2026
+
+Incomplete provenance alone does not justify discarding otherwise valid evidence. Preserve known Forward CollectionTier, MatrixVersion, TimestampOrigin, ParserId, ParserVersion, RulebaseHash, ParserLocationAgentId, OriginAgentId, HopCount, ConversionLosses and NullReasons. Qualify actual hop semantics; do not fabricate unknown values or blindly copy/increment hops. Distinguish an unreported map (null), a reported map with no applicable entries (empty) and a populated map. Collection-absence reasons use the existing ForwardNullReason contract for established causes; scalar conversion losses use KqlLossReason under DEC-0003. This clarifies the earlier KqlNullReason terminology; it does not introduce another enumeration. Gold provenance and the versioned availability matrix remain binding. End-to-end propagation and accounting are implementation obligations, not established conformance.
+
 ## Alternatives rejected
 
 | Alternative | Why not | Constraint it failed |

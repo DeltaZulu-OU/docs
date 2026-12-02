@@ -48,6 +48,10 @@ Tag 4 uses MessagePack array [4, string], invariant ISO 8601 round-trip text wit
 
 Historical tag-4 payloads that were produced from unspecified clocks cannot be distinguished from genuinely UTC inputs; do not claim recovery of lost provenance. Current consumers must be qualified against the current decoded field carrier; historical consumer compatibility is not required (DEC-0039). Existing Agent durable JSON records erase field type distinctions before the wire codec. Replace their development persistence representation directly with Agent-owned tagged MessagePack V0, without legacy JSON readers, migration or rollback support. Do not infer timestamps from strings. Publication/adoption of new package versions remains separately tracked. The [1 December qualification evidence](../reports/2026-12-01-forward-utc-wire-qualification.md) records historical tests, not continuing compatibility obligations.
 
+### Receiving-schema compatibility — owner-approved 3 December 2026
+
+The original native or structural extraction boundary establishes applicable declared field types; Kql supplies canonical carriers and conversion-loss semantics. A receiving profile validates and preserves compatible typed values and their provenance. Without a receiving declaration it preserves the incoming typed value and provenance. A conflicting declaration is a profile incompatibility, not evidence corruption: reject statically detectable conflicts before activation; diagnose runtime conflicts, retain original evidence and do not execute against the falsely asserted schema. Preserve previous conversion failures with their original declared type and reason, and retained narrowed values with their narrowing evidence. Invalid wire representations remain subject to Forward rejection. The runtime retention and accounting route requires executable qualification. No universal conversion history or new reason taxonomy is authorised.
+
 ## Alternatives rejected
 
 | Alternative | Why not | Constraint it failed |

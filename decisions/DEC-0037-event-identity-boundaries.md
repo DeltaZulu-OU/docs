@@ -28,6 +28,10 @@ DEC-0030's rule-version exclusion, reference-based evidence and separate adjudic
 
 No physical wire property, schema, digest format, source namespace scheme, package release or production change is approved by this Decision. Determine whether acquisition identity alone, native identity evidence, or a structured extension is needed after consumer and source verification. Preserve the existing transport retry contract.
 
+### Endpoint transformation identity — owner-approved 3 December 2026
+
+Preserve acquisition identity and native identity evidence across supported endpoint selection, aliases, derived fields and forwarding. A derived representation does not create another acquisition or source occurrence. Computed replacement of native facts or acquisition identity is prohibited. Establish actual row association and evidence attribution through executable qualification; field-name equality or syntax-level lineage alone is insufficient. No new physical wire property is approved by this refinement.
+
 ## Consequences
 
 C04 distinguishes duplicate acquisition from duplicate delivery only where supported by evidence. C05 verifies current-contract propagation and replay. C07 defines alert/evidence keys and resolution of retained evidence. C10 separates Gold representation identity from source lineage. C12 verifies input-specific identity capabilities. C14 verifies current interoperability and resource cost. These are completion criteria of existing roadmap rows, not a new roadmap.

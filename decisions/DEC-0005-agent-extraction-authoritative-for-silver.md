@@ -23,6 +23,12 @@ Fields extracted on the endpoint are authoritative for Silver. The server does n
 
 **Boundary clarification (2026-11-25):** JSON field projection, typed decoding and canonical mapping are not by themselves evidence of discarded endpoint extraction. Current Silver contributors read `raw_log`; C10 must trace Agent → Forward → Bronze → Silver to establish whether declared agent fields survive. The rule against routinely discarding authoritative endpoint extraction remains binding. Direct non-agent source handling and assurance/replay exceptions must be explicitly scoped; no new exception is approved here.
 
+### Original evidence and non-destructive extraction — owner-approved 3 December 2026
+
+For events selected for transmission, retain the original representation available through acquisition independently of projection and normalization. Successful extraction retains authoritative fields and original evidence; failed scalar conversion retains explicit null, declared-type loss provenance and original evidence. Structural extraction failure uses the existing raw-only fallback. Record unavailable original representation accurately (Windows event XML, for example, is not EVTX bytes). Corrupt persisted wire data is rejected, not disguised as fallback. Declared filtering remains governed by DEC-0008. An in-memory source dictionary is not retained evidence; do not duplicate every original field when an existing raw representation satisfies the contract. DEC-0033 retains the Bronze evidence invariant; DEC-0024 remains Proposed.
+
+Native acquired and authoritatively extracted facts cannot be destructively overwritten by computed values. Direct selections and aliases remain query representations subject to evidence, exact naming and lineage constraints; new derived fields remain distinguishable and do not inherit unrelated provenance. Platform retains canonical Silver/Gold mapping responsibility under DEC-0006 and DEC-0038. No new physical envelope or naming prefix is mandated.
+
 ## Consequences
 
 Discarding and reparsing would double CPU for no gain. Silver's quality becomes a function of the agent generation that produced each row, which is why the reparse sample (a stratified ~1% of Bronze) exists as an assurance mechanism rather than a correction mechanism.

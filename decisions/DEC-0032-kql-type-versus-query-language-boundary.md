@@ -58,6 +58,10 @@ boundary and rejects DEC-0011's Proton/DuckLake dual-compilation proposal.
 The `governs` entries anchor the existing `KqlTypes` surface in CI;
 they do not mechanically enforce the responsibility boundary.
 
+### Endpoint execution maintenance — owner-approved 3 December 2026
+
+Retain the maintained RxKql fork for the qualified Agent query surface. Its limited modernisation programme is closed. Correct demonstrated semantic defects at their owning execution boundary using a failing regression, a narrowly scoped correction, passing regression and affected current-consumer qualification. Evaluate null, absent and legitimate empty-string semantics by declared scalar type; do not globally substitute null for empty strings. Do not accumulate output-only compensation for incorrect predicate or intermediate-expression semantics. Microsoft.Azure.Kusto.Language remains the language authority; no replacement engine, general-purpose AST analyser, additional operators or redesign is authorised. DEC-0008 defines the production row-local restriction; C13 separately qualifies interactive execution. UTC requirements remain binding while unresolved physical datetime, dynamic and precision policies remain open.
+
 ## Consequences
 
 The type contract stays small and uses the current exact Kusto.Language
