@@ -101,7 +101,7 @@ Execute the finite implementation programme using the following dependency-based
 | Phase | Existing work items | Implementation and exit gate |
 |---|---|---|
 | 0 | C08/C14 | Verify Agent permanent CI, remaining DurableBuffer adoption, branch dispositions, pinned current package and repository baseline; reconcile active documentation. |
-| 1 | C03/C12 | Audit acquisition/parser/type boundaries; implement schema-aware Kql normalization, independent provenance maps, raw-only structural fallback, approved datetime/dynamic/precision policies, UUID/INET and duration conformance, parser priority/ties, plan-driven acquisition, state/filter/enrichment ordering, reload and observability; qualify typed persistence and replay. |
+| 1 | C03/C12 | Execute the Phase 1A decision refinements and integration gates below; audit acquisition/parser/type boundaries; implement schema-aware Kql normalization, independent provenance maps, raw-only structural fallback, approved datetime/dynamic/precision policies, UUID/INET and duration conformance, parser priority/ties, plan-driven acquisition, state/filter/enrichment ordering, reload and observability; qualify typed persistence and replay. |
 | 2 | C05 | Qualify DurableBuffer recovery; implement directory/ancestor durability, retention liveness, exact admission/backpressure, separate collector, typed ingestion and durable receipts/ACKs, scoped deduplication, partial acceptance, contiguous checkpoints, subscription fan-out/expiry and fault recovery. |
 | 3 | C10/C11 | Complete Authentication vertical slice, all eight approved Gold families and both operational views; reconcile pinned ASIM field dispositions, canonicalization, source applicability and Bronze–Silver–Gold lineage; implement observed-time plausibility, exclusion and diagnostics. Production event-time integration closes jointly with phase 4. |
 | 4 | C06/C07/C11 | Resolve joint temporal, causal identity, persistence and resource policies; qualify bound KQL and DuckDB hunting semantics; implement production LocalStream query execution, atomic state/progress/timers/intents, idempotent sinks, result/evidence revisions, bounded recovery and event-time diagnostics. Retire Proton only after replacement qualification. |
@@ -111,6 +111,149 @@ Execute the finite implementation programme using the following dependency-based
 | 8 | C16 | Complete recorded analytics and investigation requirements, scheduled detection, query safety, operations, enrichment/suppression/correlation/triage and analyst navigation to rule revisions, causal results and permitted evidence. |
 | 9 | C17 | Resolve management security decisions; complete production daemon wiring, enrollment, policy/command lifecycle, tenant authorization, audit, TLS/certificate lifecycle, signed metadata/TUF and rollout security; qualify negative and recovery paths. |
 | 10 | C08/C14 and all C items | Verify complete integrated estate, actual package adoption, all recorded requirements and applicable Q1–Q6 gates; remove obsolete Proton and residual wiring/docs, reconcile inbound references and roadmap-specific governance checks, record historical completion evidence, and delete this roadmap. |
+
+### Phase 1A — Agent semantic correctness and owner decision refinements (3 December 2026)
+
+Owner selections Q01=B, Q02=C, Q03=B, Q04=C, Q05=C and Q06=B, recorded here with their reviewed operational refinements at the owner's request. All six are mutually consistent; no blocking architectural contradiction was identified. Use **1A-Q01–1A-Q06** as local discussion references only, distinct from the existing Q1–Q6 qualification gates, DEC identifiers and C work items. These refinements govern C03/C12, with affected C05/C07/C10/C13/C14 qualification as applicable; they do not establish implementation conformance. Reconcile permanent decisions and the [Agent acquisition contract](../architecture/AGENT-ACQUISITION-CONTRACT.md) in 1A.0, without creating six duplicate ADRs.
+
+| Reference | Owner selection | Governing decisions | Assessment |
+|---|---|---|---|
+| 1A-Q01 | B — Targeted RxKql fixes | DEC-0003, DEC-0032 | Closed modernization scope; demonstrated corrective maintenance only |
+| 1A-Q02 | C — Preserve and diagnose conflicts | DEC-0003, DEC-0012 as refined by DEC-0038, DEC-0032 | Explicit receiving-schema contract |
+| 1A-Q03 | B — Original source evidence | DEC-0005, DEC-0008, DEC-0033 | Preserve retained evidence; DEC-0010 superseded; DEC-0024 still Proposed |
+| 1A-Q04 | C — Separate derived fields | DEC-0005, DEC-0006, DEC-0037 | Non-destructive transformations and distinct identity domains |
+| 1A-Q05 | C — Preserve known facts and unknowns | DEC-0003, DEC-0016 | Mandatory accounting without fabrication |
+| 1A-Q06 | B — Supported stateless operations | DEC-0008, DEC-0009, DEC-0032, DEC-0033 | Qualified row-local production profiles, separate interactive scope |
+
+#### 1A-Q01 — Targeted RxKql corrective maintenance
+
+RxKql modernization remains closed. Microsoft Kusto.Language owns language semantics and syntax, DeltaZulu.Kql owns scalar representation, and RxKql owns its execution behavior. Reproduce each semantic defect with a failing regression, correct it in the owning repository, pass the regression and qualify affected current consumers. Use separate corrective branches and explicit publication authorization; do not reopen modernization, add operators or redesign execution. Qualify null, missing and empty-string semantics according to declared scalar types, including KQL's distinct string semantics. Investigate expression evaluation at its origin rather than expanding Agent's post-projection repair; remove redundant compensation only after equivalent behavior is qualified.
+
+#### 1A-Q02 — Preserve incoming evidence and diagnose schema conflicts
+
+The original native decoding or structural extraction boundary establishes applicable declared field types; DeltaZulu.Kql establishes canonical carriers and conversion-loss rules. Platform's authoritative logical catalogue governs canonical Silver/Gold fields, not reinterpretation of native facts. Do not infer declared types from CLR shapes or silently reinterpret prior declarations. Qualify native schema applicability, including automatic family defaults, against actual decoder and parser outputs.
+
+| Incoming condition | Required behavior |
+|---|---|
+| Same declared type | Validate and preserve |
+| No receiving declaration | Preserve incoming typed value and provenance |
+| Conflicting receiving declaration | Diagnose explicitly and preserve incoming evidence |
+| Previous conversion failure | Preserve original loss reason and declared type |
+| Previous narrowing | Preserve retained value and narrowing evidence |
+| Invalid wire representation | Reject under the existing Forward contract |
+
+Reject incompatible profiles before activation where conflicts are statically detectable. For runtime-only conflicts, preserve original evidence, report the conflict and do not execute against a falsely asserted schema. A valid incoming record is not corrupt merely because a receiving profile is incompatible. Qualify retention/failure accounting and the existing delivery boundary for these outcomes; do not silently drop evidence, overwrite historical loss or introduce universal conversion-history tracking. Exact retention routing must be demonstrated in implementation, not presumed.
+
+#### 1A-Q03 — Preserve original source evidence
+
+Retain available original evidence for events selected for transmission independently of projection and scalar normalization. State fidelity according to the actual acquisition interface (for example, exposed event XML is not underlying EVTX bytes). Reuse adequate existing raw representations instead of duplicating every record.
+
+| Situation | Required behavior |
+|---|---|
+| Native raw representation available | Preserve it |
+| Structural extraction succeeds | Retain authoritative extracted fields and original evidence |
+| Scalar conversion fails | Retain explicit null, loss provenance and original evidence |
+| Structural extraction fails | Apply existing raw-only fallback |
+| Original representation unavailable | Record limitation accurately |
+| Declared filter excludes event | Apply normal collection-boundary accounting |
+| Persisted wire record corrupt | Reject; do not disguise corruption as raw fallback |
+
+The durable Bronze evidence invariant is governed by DEC-0033, which supersedes DEC-0010. This does not approve DEC-0024's proposed signing, attestation or key-custody mechanisms. Verify evidence retention through acquisition, projection, V0 persistence, forwarding and ingestion; an unmodified in-memory source object alone is insufficient.
+
+#### 1A-Q04 — Separate native facts from derived information
+
+Native acquired and authoritatively extracted facts must not be destructively overwritten by computed values. Derived information must be distinguishable from original facts. Preserve acquisition identity separately from query-result identity; a computed value or projection does not create another acquisition. A derived field must not inherit unrelated conversion-loss or collection-absence provenance.
+
+| Operation | Production policy |
+|---|---|
+| where | Permitted within qualified subset |
+| Direct field selection | Permitted subject to evidence preservation |
+| Direct field alias | Permitted as a query representation subject to naming and lineage constraints |
+| extend with a new derived field | Permitted within qualified subset |
+| Computed replacement of a native field | Prohibited |
+| Removal of required raw evidence | Prohibited |
+| Replacement of acquisition identity | Prohibited |
+| Canonical Silver/Gold mapping | Platform responsibility |
+
+For example, acquisition E001 with ProcessId=1234 retains that native fact and acquisition identity if a query adds DerivedValue=1235; the derived value is not a new source occurrence. PreserveOriginalFieldNames remains binding for authoritative output; query aliases must not become endpoint canonical semantic mapping under DEC-0006. Verify existing identity and provenance structures before proposing a naming prefix, new derived-field envelope or wire property. DEC-0037's separate identity domains and Platform resolution ownership remain binding.
+
+#### 1A-Q05 — Preserve known facts and unknown information
+
+Collection is best-effort; accounting is mandatory. Incomplete provenance alone must not prevent retention of otherwise valid evidence. Do not fabricate unavailable provenance or infer it from defaults.
+
+| Condition | Interpretation |
+|---|---|
+| Null conversion-loss map | Conversion provenance not reported |
+| Empty conversion-loss map | Producer reports no conversion losses |
+| Populated conversion-loss map | Specific conversion losses reported |
+| Null collection-absence map | Collection reasons not reported |
+| Empty collection-absence map | Producer reports no collection-absence reasons |
+| Unknown collection tier | Collection tier unavailable |
+| Unknown timestamp origin | Temporal provenance unavailable |
+
+Keep collection absence and conversion loss independent. Preserve existing known Forward collection tier, matrix version, timestamp origin, parser identity/version, rulebase hash, parser location, origin agent and hop context through supported processing; qualify actual hop semantics and absence versus empty maps. Generate new collection reasons only for established causes under the remaining acquisition work. DEC-0016 still requires Gold collection tier, field provenance and null-reason information under a versioned availability matrix; unknowns remain explicit limitations. Complete existing propagation before considering new fields.
+
+#### 1A-Q06 — Restrict production profile queries to qualified stateless operations
+
+| Query capability | Production acquisition profile | Interactive workbench |
+|---|---|---|
+| Filtering | Supported subset | Supported subset |
+| Scalar expressions | Qualified | Qualified |
+| Direct projection | Qualified | Qualified |
+| Derived fields | Qualified, non-destructive | Qualified |
+| Aggregation | Excluded | Separately qualified |
+| Joins | Excluded | Separately qualified |
+| Windowed analysis | Excluded | Separately qualified |
+| Multi-row ordering | Excluded | Separately qualified |
+| Production detection | Excluded | Platform responsibility |
+
+Use an explicit row-local allowlist and diagnose unsupported queries/lineage before activation; qualify executable source association rather than assuming syntactic lineage implies runtime equivalence. The workbench does not automatically support every RxKql operation; C13 remains binding. Stateless query restrictions do not prohibit process/session/socket tracking or other perishable endpoint state. Applicable acquisition state machines must consume events before transmission filtering (DEC-0009); intentional drops remain declared, versioned and counted (DEC-0008). Distinguish extraction, conversion, query failure, collection limitation and deliberate filtering in accounting.
+
+#### Cross-decision consistency and component ownership
+
+| Interaction | Required invariant |
+|---|---|
+| 1A-Q01/Q02 | Query execution uses valid declared scalar representations |
+| 1A-Q02/Q03 | Original evidence survives failed canonical conversion |
+| 1A-Q03/Q04 | Projection cannot remove required evidence or overwrite native facts |
+| 1A-Q04/Q05 | Derived values do not inherit unrelated source provenance |
+| 1A-Q01/Q06 | Bounded supported execution limits RxKql maintenance |
+| 1A-Q05/Q06 | Qualified row-local association preserves evidence attribution |
+| 1A-Q03/DEC-0008 | Evidence retention does not negate declared transmission filtering |
+| 1A-Q06/DEC-0009 | Stateless profile execution coexists with stateful acquisition enrichment |
+
+| Component | Owns | Does not own |
+|---|---|---|
+| Agent acquisition | Native facts, acquisition identity, original evidence | Canonical Gold mapping |
+| Parse | Structural extraction and declared parser output | General semantic normalization |
+| Kql | Scalar types, carriers, conversion-loss semantics | Query execution |
+| RxKql | Qualified local query execution | Platform detection semantics |
+| Agent profile layer | Filter policy, supported subset and evidence lineage | New KQL grammar |
+| Forward | Typed transport and provenance validation | Semantic inference |
+| DurableBuffer | Optional durable edge queue | Query execution |
+| LocalStream | Node-local streaming and replay | Network transport |
+| LocalStream.Query | Stateful processing primitives | Independent KQL grammar |
+| Platform | Canonical mapping, detection, evidence retention and investigation | Routine re-extraction of authoritative endpoint fields |
+
+#### Implementation sequence and integration gates
+
+| Phase | Work and exit evidence | Decisions | Repositories |
+|---|---|---|---|
+| 1A.0 | Record selections and reconcile permanent governing documents and acquisition contract before dependent implementation | All | docs |
+| 1A.1 | Reproduce and correct actual query semantic defects; qualify null/missing/empty predicates and expressions, direct projections and current packed consumers | 1A-Q01 | RxKql, Agent |
+| 1A.2 | Validate receiving-schema conflicts and native schema applicability; verify retention/accounting on conflicts | 1A-Q02 | Agent, Kql |
+| 1A.3 | Enforce supported production query subset and non-destructive transformations; diagnose unsupported lineage and verify row association | 1A-Q04/Q06 | Agent |
+| 1A.4 | Preserve required original evidence and acquisition identity; qualify distinct result identity and source lineage | 1A-Q03/Q04 | Agent |
+| 1A.5 | Complete existing provenance propagation, exact map semantics and transformation/replay qualification | 1A-Q05 | Agent, Forward |
+| 1A.6 | Correct residual field-name collisions, reserved-envelope handling, profile validation and failure/drop accounting | All | Agent |
+| 1A.7 | Simplify implementation, remove redundant compensations only with regression evidence, qualify current interoperability and representative resource cost | All | Affected repositories |
+| 1A.8 | Review full diff, remove temporary qualification workflows, squash and integrate after approval, verify permanent CI and reconcile documentation | All | Agent, docs |
+
+1A labels are sequencing labels, not new C items. Complete and qualify the Agent branch before expanding into 1B (Parse alignment), 1C (acquisition schema/absence-reason generation and structural fallback), 1D (plan-driven runtime ordering and reload) and 1E (end-to-end typed evidence, persistence, replay and ingestion). These groups do not remove or defer any recorded implementation obligations. Coordinate prerequisites that cross groups. Preserve temporary Agent Linux/Windows qualification policy and restore macOS before final estate closure. Separate dependency fixes in the owning repository and verify actual package adoption. No historical compatibility obligations under DEC-0039.
+
+Excluded: replacement of RxKql, a general-purpose AST analyser, new KQL operators, competing scalar type systems, universal conversion-history tracking, redundant full-record duplication, a second stateful detection engine in Agent, historical compatibility mechanisms, unjustified wire changes and AI processing. New mechanisms require separate justification and owner approval.
+
+**Baseline evidence (2 December 2026):** Agent candidate `feat/schema-aware-normalization` at [fb3926a](https://github.com/DeltaZulu-OU/DeltaZulu.Agent/commit/fb3926a2d37d895e35a157655bbeff9626507864) passed Linux/Windows [qualification 46890774579](https://github.com/DeltaZulu-OU/DeltaZulu.Agent/actions/runs/46890774579). Earlier executable projection regression [46848870047](https://github.com/DeltaZulu-OU/DeltaZulu.Agent/actions/runs/46848870047) reproduced null becoming an empty string on both hosts. Output repair passed; predicate/intermediate expression correctness, receiving conflicts, source-schema conformance, evidence/identity propagation, resource costs and end-to-end conformance remain open. No merge authorization or completion claim follows from this review.
 
 ### C16 — Future entity-keyed alert suppression (low priority)
 
@@ -190,6 +333,7 @@ an implementation gate in this roadmap). Reconfirm C12–C17 product scope, prio
 selects eight telemetry families plus two operational views for the MVP; `DEC-0036` requires detection provenance independent of alert identity; `DEC-0037` establishes separate identity domains, scoped deduplication and Platform-owned canonical resolution. Decisions
 remain recorded in `decisions/`; this roadmap links to them rather
 than creating parallel decision numbering.
+Owner selections for Agent semantic correctness (3 December 2026) are recorded in Phase 1A above; permanent decision reconciliation is an explicit 1A.0 obligation.
 
 ## Architecture and verification boundaries
 
