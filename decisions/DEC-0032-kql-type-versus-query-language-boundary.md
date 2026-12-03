@@ -62,6 +62,42 @@ they do not mechanically enforce the responsibility boundary.
 
 Retain the maintained RxKql fork for the qualified Agent query surface. Its limited modernisation programme is closed. Correct demonstrated semantic defects at their owning execution boundary using a failing regression, a narrowly scoped correction, passing regression and affected current-consumer qualification. Evaluate null, absent and legitimate empty-string semantics by declared scalar type; do not globally substitute null for empty strings. Do not accumulate output-only compensation for incorrect predicate or intermediate-expression semantics. Microsoft.Azure.Kusto.Language remains the language authority; no replacement engine, general-purpose AST analyser, additional operators or redesign is authorised. DEC-0008 defines the production row-local restriction; C13 separately qualifies interactive execution. UTC requirements remain binding while unresolved physical datetime, dynamic and precision policies remain open.
 
+### Documentation-driven KQL qualification — owner-approved 3 December 2026
+
+DeltaZulu implements the supported subset of KQL according to Microsoft's
+[published language documentation](https://learn.microsoft.com/en-us/kusto/query/)
+and the semantic contracts provided by Microsoft Kusto.Language.
+
+Qualification shall prioritise documented behaviour, reproducible regression
+tests and operationally relevant use cases.
+
+Undocumented or contradictory edge-case behaviour shall not prevent unrelated
+development unless it introduces a demonstrated correctness, security,
+interoperability or operational risk.
+
+Full behavioural equivalence with the Azure Data Explorer execution engine is
+not an objective.
+
+Microsoft documentation governs documented execution semantics;
+Kusto.Language governs syntax, semantic binding and inferred types. A successful
+binding alone does not establish runtime behaviour. DeltaZulu.Kql retains
+authority over scalar representation and conversion loss. CLR behaviour is
+an implementation detail, not an independent KQL semantic authority.
+
+Use documented examples and expected results as regression fixtures where
+applicable. Record ambiguities, contradictions and unqualified cases without
+claiming conformance. Investigate undocumented behaviour empirically when a
+required capability or consequential risk warrants it; an Azure Data Explorer
+instance or Kusto emulator is not a routine qualification prerequisite or a
+new product dependency.
+
+Preserve the explicit production capability boundary in DEC-0008 and separate
+interactive qualification under C13. This policy does not excuse known defects,
+silent numeric wrapping, evidence loss or unaccounted execution failures.
+Existing regression, consumer, release and interoperability gates remain
+binding. Unsupported or unqualified capabilities must not be authorised for
+production merely because their exact engine behaviour is undocumented.
+
 ## Consequences
 
 The type contract stays small and uses the current exact Kusto.Language
