@@ -63,6 +63,30 @@ Distinguish absent, null, inapplicable, unsupported, invalid and failed conversi
 
 Native schemas and parser rules establish applicable source field declarations; receiving profiles must follow DEC-0003's compatibility and conflict policy. PreserveOriginalFieldNames remains binding for authoritative output. Direct query aliases do not establish another canonical mapping authority. Native facts and required original evidence are preserved separately from derived information under DEC-0005 and DEC-0037. Qualify actual native carriers against production-supplied schemas, including WindowsEventLog.Native, WindowsEtw.Native, LinuxSyslog.Native and LinuxAuditd.AssembledEvent. No new wire property or physical datetime/dynamic representation follows from these requirements.
 
+### KQL-only production profile declaration and event-time field — owner-approved 9 December 2026
+
+Production profile authors declare schema and record-local transformations
+through KQL. Do not define a separate YAML input schema DSL, timestamp-field
+selector (including `input.timestamp` or equivalent), timestamp-format DSL,
+or duplicate type declaration in YAML. YAML remains the resource and query
+configuration envelope. Native decoder contracts, parser-rule declarations
+and the governed Platform catalogue remain authoritative at their respective
+boundaries; removing a user-authored YAML schema does not remove those
+contracts or authorise runtime type inference.
+
+Every production source profile's KQL must establish a field named exactly
+`EventTime` of KQL type `datetime` before any row-eliminating stage.
+It may reference an already bound authoritative field of that name, alias
+a native timestamp, or compute a source-derived instant using qualified
+KQL expressions. Null is a valid runtime value, not a missing static
+declaration. Do not create a second payload field merely to duplicate an
+existing `EventTime`, destructively replace native evidence, or introduce
+another canonical mapping authority. The field's definition and source
+lineage are subject to DEC-0032/0005/0008. DEC-0029 distinguishes this nullable
+observed time from the system-owned effective timestamp and governs fallback.
+Physical field names, wire layout and the exact supported KQL schema-declaration
+surface require qualification; no new KQL grammar is approved.
+
 ### Reference catalogue and evolution
 
 Maintain a provider-neutral Normalization Reference Catalogue: schema definitions, native structures, source-to-canonical mappings, expressions, enumeration mappings, constraints, validation definitions and fixtures. Microsoft Sentinel is the initial reference provider. Pin revisions, paths, content hashes, parser/schema versions and applicable licenses. Deterministic offline regeneration; external parsers are evidence, not runtime dependencies.

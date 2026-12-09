@@ -38,7 +38,12 @@ available, the interpreted UTC instant and its provenance. Platform owns
 canonical observed-time mapping under DEC-0029/0006/0038 without routinely
 re-extracting authoritative endpoint fields. Acquisition, receipt and
 processing times are independent operational facts; never substitute them
-for an invalid, ambiguous or unavailable source timestamp. This clarifies
+for an invalid, ambiguous or unavailable observed source timestamp.
+Under DEC-0038/0032/0008 the source profile establishes nullable
+`EventTime:datetime` through KQL before filtering, using native/Parse
+extraction and qualified scalar expressions. DEC-0029 permits a separately
+identified effective-time fallback without changing the original evidence
+or observed-time authority. This clarifies
 ownership without requiring a new wire field or approving physical timestamp
 precision or source-specific timestamp inference policies.
 

@@ -8,7 +8,7 @@ governs:
 cites: [CON-0001]
 ---
 
-# DEC-0029 — Gold is governed by extracted event time; ingest time is provenance, never detection input
+# DEC-0029 — Source event time governs detection; effective time has explicit fallback
 
 ## Context
 
@@ -27,8 +27,11 @@ Detection windows, event-time ordering and correlation use that instant.
 Platform establishes the canonical observed-time mapping in Silver/Gold using
 authoritative source extraction under DEC-0005/0006 and DEC-0038.
 
-Ingest time is **stored** on the record as provenance. It is never a substitute
-for source event time in detection or source-event analytics.
+Ingest time is **stored** on the record as provenance. It is never a
+substitute for observed source event time. The separately defined effective
+timestamp may use an explicitly identified ingest-time fallback under the
+9 December refinement below; this does not establish observed time or
+event-time detection eligibility.
 
 LocalStream.Query processing must use the **same extracted event time** for
 windowing and correlation. Any lake-sink ordering design must preserve that
@@ -64,7 +67,7 @@ fields (DEC-0005/0006). Preserve the available original timestamp representation
 and evidence, including offset-bearing text, independently of the interpreted
 UTC instant. A source-local timestamp requires sufficient timezone or offset
 context to establish that instant; do not silently resolve an ambiguous,
-invalid or unavailable value by using a pipeline clock.
+invalid or unavailable value by using a pipeline clock as observed time.
 
 The following domains are distinct logical facts, not a mandate for additional
 physical fields where the existing contract already represents them:
@@ -103,6 +106,55 @@ late-arrival and clock-quality policies remains open. This clarification
 does not approve DEC-0021 or resolve the C06/C07/C11 temporal gates,
 physical timestamp representation or source-specific plausibility thresholds.
 
+### KQL-established observed time and computed effective time — owner-approved 9 December 2026
+
+This refinement supersedes any reading of the earlier missing-time policy
+that prohibits an explicitly identified **effective-time** fallback for
+non-detection uses. It does not reverse the observed-time integrity or
+detection exclusion requirements.
+
+The production profile defines `EventTime:datetime` through KQL under
+DEC-0038/0032/0008. It identifies the source-derived instant (or null);
+native decoding and Parse provide the source fields and evidence. No
+separate YAML event-time selector or format configuration is needed.
+The Agent establishes the authoritative value before filtering, using UTC
+representation under CON-0001. It preserves the original representation,
+source lineage and applicable absence/conversion-loss reason. The logical
+contract is:
+
+| Fact | Meaning |
+|---|---|
+| EventTime | Nullable interpreted source event time, established by qualified KQL |
+| Acquisition time | First Agent ingestion/acquisition instant for this occurrence, independent of source time |
+| Effective timestamp | EventTime when established and trustworthy, otherwise the recorded acquisition time |
+| Timestamp origin and reason | Known observed origin or explicit fallback basis and applicable reason why observed time is unavailable |
+
+The effective timestamp is logically `coalesce(EventTime, acquisition time)`.
+The selected ingest boundary for Agent-originated records is original Agent
+acquisition, not later Forward creation, relay receipt, buffer replay or
+Platform receipt. Establish and preserve that clock once per acquisition;
+do not recompute the fallback from the current clock on replay or at each
+hop. An unavailable original acquisition time must not be manufactured
+from an unrelated timestamp; qualify the contract for relayed and directly
+ingested records without known Agent acquisition separately. Platform maps
+the authoritative observed time and effective time without routine reparsing.
+These are logical facts, not a requirement to duplicate a source field or
+persist a redundant computed column. Reuse existing metadata and provenance
+where semantics are compatible; physical representation and reason mapping
+remain to be qualified.
+
+The effective timestamp may support search, presentation and explicitly
+labelled non-detection accounting. Source-event distributions and detection,
+correlation, event-time ordering and watermark advancement remain governed
+by trustworthy observed EventTime. Fallback records must not advance
+event-time progress, enter observed-time cohorts as if observed, or silently
+change detection semantics. Keep them retained and distinguishable, including
+an unknown-observed-time population. Any future admission of estimated time
+to temporal detection requires a separate explicit decision; retention,
+late-arrival, watermark and other C06/C07/C11 gates remain open. No new
+physical wire field, production interval activation or DEC-0021 approval
+follows from this amendment.
+
 ## Consequences
 
 - A source with a broken or absent clock degrades detection rather than ingest.
@@ -121,16 +173,16 @@ physical timestamp representation or source-specific plausibility thresholds.
   useful: a fallback-assigned time and an observed one are indistinguishable
   once written, and this Decision makes the difference govern detection.
 
-## Implementation discrepancy — verified 2026-11-23
+## Historical implementation discrepancy — verified 2026-11-23
 
-The Platform Silver contributor implementation currently uses source-event-time
+The 23 November source review found Silver contributors using source-event-time
 `TRY_CAST` with `ingest_time` as a fallback in all eight source-specific
 contributors (seven via `EventTimestamp`, one explicitly for DNS server).
-This is **not** an exception to this Accepted Decision. Track under C11 and
-[`reports/2026-11-23-c03-c10-source-verification.md`](../reports/2026-11-23-c03-c10-source-verification.md).
-The eventual correction must distinguish unavailable source time from a
-trustworthy observed event time; no source-level tests were executed in
-this review.
+This was not an authorised observed-time substitution. The dated
+[`reports/2026-11-23-c03-c10-source-verification.md`](../reports/2026-11-23-c03-c10-source-verification.md)
+remains historical evidence, not a claim about current source. C11 must
+qualify the current producer-to-consumer temporal contract; the 9 December
+effective-time refinement does not authorise a fallback in observed time.
 
 ## Alternatives rejected
 
@@ -139,7 +191,7 @@ this review.
 | Govern Gold by ingest time | Measures the pipeline rather than the world; two events that happened seconds apart at the source correlate or fail to correlate depending on transport delay | — |
 | Carry both and let each rule choose | Makes correlation between two rules undefined whenever they chose differently, and moves a system-wide invariant into per-rule metadata | — |
 | Let each Agent define its own canonical event-time semantics | Source-specific extraction is necessary, but canonical observed-time mapping must remain consistent under DEC-0005/0006/0038; endpoint extraction and UTC interpretation of source evidence are not rejected | — |
-| Use acquisition, processing or arrival time when source time is unavailable | Fabricates observed time; retain evidence with nullable observed time and explicit reason instead | CON-0001; DEC-0029 missing-time policy |
+| Substitute acquisition, processing or arrival time for observed EventTime | Fabricates observed time; keep nullable observed time and explicit reason, and use only the separately identified effective-time fallback | CON-0001; DEC-0029 missing-time policy |
 | Discard ingest time once event time is extracted | Removes the only signal that reveals source clock skew and transport delay | — |
 
 ## Revisit trigger

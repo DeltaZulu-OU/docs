@@ -53,6 +53,21 @@ candidate remains experimental until those requirements are reconciled and
 qualified. The Platform remains responsible for authoritative utilisation,
 coverage and detection interpretation.
 
+### Effective-time provenance — owner-approved 9 December 2026
+
+Apply DEC-0029's explicit effective-time fallback without substituting for
+nullable observed `EventTime`. Preserve the original acquisition instant
+and known timestamp origin, and the applicable cause of missing/unusable
+source time. Distinguish ordinary source absence, conversion failure,
+ambiguous/unavailable context and unknown provenance; use existing
+collection-absence and conversion-loss contracts where applicable rather
+than fabricating reasons or renumbering closed enums. Reconcile reason
+coverage before approving any extension. Fallback and unknown-observed-time
+records remain measurable and retained according to the existing selection
+and failure contracts; do not count them as observed-time records. Preserve
+pre-filter attribution and distinguish effective-time reporting from
+source-event cohorts and operational attempt accounting.
+
 ## Alternatives rejected
 
 | Alternative | Why not | Constraint it failed |

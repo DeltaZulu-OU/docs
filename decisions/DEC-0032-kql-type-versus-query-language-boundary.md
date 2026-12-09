@@ -1,7 +1,7 @@
 ---
 id: DEC-0032
 status: Accepted
-repos: [DeltaZulu.Kql, DeltaZulu.Platform]
+repos: [DeltaZulu.Kql, DeltaZulu.Agent, DeltaZulu.Platform]
 governs:
   types:
     DeltaZulu.Kql: [KqlTypes]
@@ -97,6 +97,36 @@ silent numeric wrapping, evidence loss or unaccounted execution failures.
 Existing regression, consumer, release and interoperability gates remain
 binding. Unsupported or unqualified capabilities must not be authorised for
 production merely because their exact engine behaviour is undocumented.
+
+### Production EventTime semantic admission — owner-approved 9 December 2026
+
+Under DEC-0038, profile schema and source event-time expressions are authored
+in KQL, not a parallel YAML schema or timestamp-format/field-selector DSL.
+Use the existing Kusto.Language syntax and semantic binding against the
+authoritative input contracts to lint production profiles. Validate at
+activation and replacement/reload that the exact `EventTime` column is
+established with bound scalar type `datetime` before any row-eliminating
+operator. A mere textual occurrence, an unbound/open/dynamic symbol, a
+non-datetime field or a declaration only after filtering does not suffice.
+Verify source-derived lineage, including transitive dependencies; reject
+expressions that establish observed time from runtime clocks or fabricated
+constants. Reject incompatible native-field redefinitions, ambiguous
+bindings and subsequent semantic replacement of the captured event time.
+Do not require the column to survive every presentation projection when
+authoritative temporal metadata has already been captured independently.
+
+Retain DEC-0008's row-local restrictions and the distinction between
+binding and qualified execution. Correct and qualify the needed conversions
+at their owning runtime boundary, including `todatetime()` returning a
+typed null on ordinary conversion failure rather than throwing, UTC carriers
+under CON-0001, and source-specific epoch conversions if required. Do not
+admit functions solely because Kusto.Language recognises them. Reuse
+the existing query engine and lineage facilities; no second schema DSL,
+independent timestamp conversion engine, new grammar, second query setting
+or compulsory duplicate execution is authorised. The implementation must
+prove pre-filter capture, actual row association, invalid-reload retention,
+conversion-loss handling and runtime semantics; exact execution mechanism
+and schema-declaration syntax remain qualification work.
 
 ## Consequences
 

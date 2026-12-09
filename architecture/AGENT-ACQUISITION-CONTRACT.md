@@ -68,8 +68,27 @@ Native decoding and source extraction preserve original timestamp evidence
 and establish the interpreted UTC source instant when supported by the source
 contract. Platform performs canonical observed-time mapping, not routine
 re-extraction. Never substitute acquisition or ingest time for unavailable,
-ambiguous or invalid source time. Preserve timestamp origin and applicable
-null/loss reasons under DEC-0016.
+ambiguous or invalid observed source time. Preserve timestamp origin and
+applicable null/loss reasons under DEC-0016.
+
+Production profile schema and timestamp derivation are KQL-only
+(DEC-0038/0032/0008). Remove the separate author-supplied YAML schema
+declaration and do not introduce a YAML timestamp selector or format DSL.
+Native and parser-rule declarations remain authoritative input contracts.
+The existing query configuration must establish exact nullable
+`EventTime:datetime` before any row-eliminating stage. Bind and lint with
+Kusto.Language before activation/reload; qualify supported runtime
+expressions separately. Capture the value and provenance before filtering
+and event-time accounting, even for excluded rows. Preserve it independently
+of query projection; no redundant payload alias for an already established
+EventTime. The logical effective timestamp is coalesce(EventTime, original
+Agent acquisition time), with untrustworthy source time treated as null.
+Fallback origin and reason remain explicit. Preserve original acquisition
+time across durable replay and relays; do not substitute a later receipt
+or delivery creation clock. Effective-time reporting is not observed-time
+detection or watermark progress. Reuse the current engine and contracts;
+exact syntax, execution mechanism, physical carriers and reason mappings
+require qualification before production adoption.
 
 Batched collection, buffering and replay preserve event time. Source-event
 analytics and event-based log utilisation use that clock; operational
