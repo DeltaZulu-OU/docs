@@ -1,7 +1,7 @@
 ---
 id: DEC-0029
 status: Accepted
-repos: [DeltaZulu.Platform]
+repos: [DeltaZulu.Kql, DeltaZulu.Parse, DeltaZulu.Forward, DeltaZulu.LocalStream, DeltaZulu.Agent, DeltaZulu.Platform]
 governs:
   types: []
   paths: []
@@ -17,17 +17,18 @@ event happened at the source, and when the estate received it. Detections,
 ordering and windowing all need one clock, and picking it per component produces
 a system where the answer depends on which component is asked.
 
-Ingest time is always available and always well-formed, which makes it the easy
-default and the wrong one: it measures the pipeline, not the world.
+Ingest time measures the pipeline, not the world. Even where it is available
+and well formed, it is the wrong default for source-event analytics.
 
 ## Decision
 
-Event time is **extracted during the Silver-to-Gold transformation**, and Gold is
-governed by it. Detection windows, ordering and correlation all use extracted
-event time.
+Gold is governed by **extracted, parsed and normalised source event time**.
+Detection windows, event-time ordering and correlation use that instant.
+Platform establishes the canonical observed-time mapping in Silver/Gold using
+authoritative source extraction under DEC-0005/0006 and DEC-0038.
 
-Ingest time is **stored** on the record as provenance. It is never an input to
-detection.
+Ingest time is **stored** on the record as provenance. It is never a substitute
+for source event time in detection or source-event analytics.
 
 LocalStream.Query processing must use the **same extracted event time** for
 windowing and correlation. Any lake-sink ordering design must preserve that
@@ -49,6 +50,58 @@ with a valid source timestamp retains that observed instant.
 ### UTC storage clarification — approved 1 December 2026
 
 All interpreted stored instants are UTC; local-time conversion is a consumer/query presentation concern. Preserve raw evidence, including original offset-bearing text, and keep ingest time distinct. A commit that does not update temporal progress must preserve the previous complete watermark snapshot. This does not authorize a new reset policy, future-time plausibility threshold or production detection implementation before the existing joint approval gates.
+
+### Source-time authority and temporal domains — owner direction, 9 December 2026
+
+Batch collection, durable buffering, transport delay, replay and out-of-order
+arrival can compress or spread the observed ingestion-time distribution
+independently of the distribution at the source. Extract, parse and normalise
+the source timestamp using explicit source-specific contracts. Native source
+decoding and endpoint extraction establish the original timestamp and its
+provenance when available; Platform maps the authoritative value to the
+canonical observed-time field. Do not routinely reparse authoritative Agent
+fields (DEC-0005/0006). Preserve the available original timestamp representation
+and evidence, including offset-bearing text, independently of the interpreted
+UTC instant. A source-local timestamp requires sufficient timezone or offset
+context to establish that instant; do not silently resolve an ambiguous,
+invalid or unavailable value by using a pipeline clock.
+
+The following domains are distinct logical facts, not a mandate for additional
+physical fields where the existing contract already represents them:
+
+| Domain | Meaning | Permitted primary use |
+|---|---|---|
+| Source event time | Interpreted instant established by original source evidence | Source-event analytics, historical correlation, frequency/distribution and detection windows |
+| Acquisition time | Agent acquisition of the record | Collection health and acquisition throughput |
+| Output attempt time | Submission to the local output boundary | Output-attempt accounting and congestion |
+| Local acceptance time | Acceptance by the configured local sink/buffer | Operational health; not receiver acknowledgement |
+| Platform ingestion time | Receipt at the Platform ingestion boundary | Ingestion provenance and monitoring |
+| Processing time | Evaluation by a component | Execution diagnostics |
+| Transport send/acknowledgement time | Observed transport attempt or matching receiver acknowledgement | Transport diagnostics; not proof of central storage |
+
+No domain implicitly substitutes for another. Preserve known timestamp origin
+and null/loss reasons under DEC-0016; unknown observations remain unknown.
+Replay or batching must not rewrite source event time. The difference between
+clocks is a measurement with possible clock skew and transport delay, not by
+itself a decomposition of those causes.
+
+Use source event time for event-based log utilisation and historical event
+distributions. Operational collection and delivery observations may instead
+use explicitly identified acquisition, attempt, acceptance or processing
+intervals. They must not be presented as event-time distributions. Define
+measurement scope and the relevant clock at the reporting boundary; do not
+compare or combine unlike cohorts as if they were one event-time funnel.
+Delayed local output outcomes remain attributable to their originating
+attempt; a later completion is not a second attempt.
+
+The internal Agent processing-time interval candidate is an experiment for
+operational accounting, not an accepted production event-time implementation.
+Keep production interval activation withheld until reporting, attribution,
+retirement and consumer semantics are qualified. The choice of required
+Agent utilisation observation families, duration, finalisation, retention,
+late-arrival and clock-quality policies remains open. This clarification
+does not approve DEC-0021 or resolve the C06/C07/C11 temporal gates,
+physical timestamp representation or source-specific plausibility thresholds.
 
 ## Consequences
 
@@ -85,7 +138,8 @@ this review.
 |---|---|---|
 | Govern Gold by ingest time | Measures the pipeline rather than the world; two events that happened seconds apart at the source correlate or fail to correlate depending on transport delay | — |
 | Carry both and let each rule choose | Makes correlation between two rules undefined whenever they chose differently, and moves a system-wide invariant into per-rule metadata | — |
-| Extract event time at the agent instead | The agent has the parsing context but not the normalisation context, and doing it centrally keeps one implementation rather than one per source platform | — |
+| Let each Agent define its own canonical event-time semantics | Source-specific extraction is necessary, but canonical observed-time mapping must remain consistent under DEC-0005/0006/0038; endpoint extraction and UTC interpretation of source evidence are not rejected | — |
+| Use acquisition, processing or arrival time when source time is unavailable | Fabricates observed time; retain evidence with nullable observed time and explicit reason instead | CON-0001; DEC-0029 missing-time policy |
 | Discard ingest time once event time is extracted | Removes the only signal that reveals source clock skew and transport delay | — |
 
 ## Revisit trigger

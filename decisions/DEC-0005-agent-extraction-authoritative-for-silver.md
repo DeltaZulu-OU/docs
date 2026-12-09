@@ -29,6 +29,19 @@ For events selected for transmission, retain the original representation availab
 
 Native acquired and authoritatively extracted facts cannot be destructively overwritten by computed values. Direct selections and aliases remain query representations subject to evidence, exact naming and lineage constraints; new derived fields remain distinguishable and do not inherit unrelated provenance. Platform retains canonical Silver/Gold mapping responsibility under DEC-0006 and DEC-0038. No new physical envelope or naming prefix is mandated.
 
+### Source timestamp extraction — owner direction, 9 December 2026
+
+Extract and parse the source event timestamp at the authoritative source
+decoding/extraction boundary using the source-specific format and available
+timezone context. Preserve the original timestamp representation where
+available, the interpreted UTC instant and its provenance. Platform owns
+canonical observed-time mapping under DEC-0029/0006/0038 without routinely
+re-extracting authoritative endpoint fields. Acquisition, receipt and
+processing times are independent operational facts; never substitute them
+for an invalid, ambiguous or unavailable source timestamp. This clarifies
+ownership without requiring a new wire field or approving physical timestamp
+precision or source-specific timestamp inference policies.
+
 ## Consequences
 
 Discarding and reparsing would double CPU for no gain. Silver's quality becomes a function of the agent generation that produced each row, which is why the reparse sample (a stratified ~1% of Bronze) exists as an assurance mechanism rather than a correction mechanism.

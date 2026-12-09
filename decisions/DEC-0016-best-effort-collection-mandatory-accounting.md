@@ -33,6 +33,26 @@ The matrix must be versioned: a row written under version 3 must be interpreted 
 
 Incomplete provenance alone does not justify discarding otherwise valid evidence. Preserve known Forward CollectionTier, MatrixVersion, TimestampOrigin, ParserId, ParserVersion, RulebaseHash, ParserLocationAgentId, OriginAgentId, HopCount, ConversionLosses and NullReasons. Qualify actual hop semantics; do not fabricate unknown values or blindly copy/increment hops. Distinguish an unreported map (null), a reported map with no applicable entries (empty) and a populated map. Collection-absence reasons use the existing ForwardNullReason contract for established causes; scalar conversion losses use KqlLossReason under DEC-0003. This clarifies the earlier KqlNullReason terminology; it does not introduce another enumeration. Gold provenance and the versioned availability matrix remain binding. End-to-end propagation and accounting are implementation obligations, not established conformance.
 
+### Observation clock and accounting scope — owner direction, 9 December 2026
+
+Apply DEC-0029's temporal-domain distinction to collection, filtering,
+output and transport observations. Source-event analytics and event-based
+log utilisation use extracted, normalised source time. Operational counts
+may use explicitly identified measurement intervals for acquisition,
+submission or processing; do not mislabel these as source-event windows.
+A delayed output outcome resolves the original local attempt scope, while
+acceptance/acknowledgement time remains separately observable. Preserve
+profile/filter scope and known timestamp provenance; do not invent missing
+scope or time labels. Cumulative health totals are not interval counts.
+Separate operational and event-time measurement contracts where required,
+without duplicating accounting merely to provide different clock labels.
+
+No production interval duration, retention, retirement, export contract or
+late-event policy is selected here. The current Agent processing-time
+candidate remains experimental until those requirements are reconciled and
+qualified. The Platform remains responsible for authoritative utilisation,
+coverage and detection interpretation.
+
 ## Alternatives rejected
 
 | Alternative | Why not | Constraint it failed |

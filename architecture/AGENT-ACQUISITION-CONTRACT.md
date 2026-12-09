@@ -1,7 +1,7 @@
 # Agent acquisition and endpoint boundary
 
 Current target interpretation of Accepted DEC-0005–0009, DEC-0014–0016,
-DEC-0032/0033/0037/0038. This is not a claim of runtime conformance.
+DEC-0029/0032/0033/0037/0038. This is not a claim of runtime conformance.
 See the [source-document reconciliation](../reports/2026-11-27-agent-documentation-reconciliation.md) for inherited
 requirements and unresolved implementation questions.
 
@@ -60,6 +60,25 @@ Production profiles execute only explicitly qualified row-local filtering, scala
 Keep known Forward provenance across boundaries, including tier, matrix version, timestamp origin, parser identity/version/hash/location, origin Agent, hop count, conversion losses and collection-absence reasons. Qualify hop semantics and preserve unreported, empty and populated maps; do not fabricate unknowns. Incomplete provenance does not alone prevent retention. Derived fields do not inherit unrelated source reasons. Account explicitly for conflicts, conversion failures, extraction failures, operational failures and declared filter drops.
 
 RxKql modernisation is closed; demonstrated semantic fixes belong at their origin, with failing and passing regressions and current-consumer qualification. Null, missing and empty-string semantics must respect declared scalar types. UTC storage remains required; physical datetime precision and dynamic representation decisions remain unresolved. No release, new operator, new engine or attestation mechanism is approved here.
+
+## Temporal authority and operational observations (9 December 2026)
+
+DEC-0029 governs source event time and the separation of temporal domains.
+Native decoding and source extraction preserve original timestamp evidence
+and establish the interpreted UTC source instant when supported by the source
+contract. Platform performs canonical observed-time mapping, not routine
+re-extraction. Never substitute acquisition or ingest time for unavailable,
+ambiguous or invalid source time. Preserve timestamp origin and applicable
+null/loss reasons under DEC-0016.
+
+Batched collection, buffering and replay preserve event time. Source-event
+analytics and event-based log utilisation use that clock; operational
+acquisition and output accounting may use explicitly scoped pipeline clocks.
+A delayed outcome retains its originating attempt scope. Cumulative health
+measurements are not event-time distributions. The processing-time interval
+candidate remains inactive for production reporting until the observation
+and consumer contracts are qualified; no detection-window policy is
+authorised at the endpoint.
 
 ## Coverage and management
 
