@@ -129,3 +129,10 @@ compatibility guarantees. Existing accepted decisions retain their correctness
 and provenance requirements, but historical binary, wire, persistence,
 schema and rollback compatibility gates are superseded where they exist
 solely for prior development versions. Dated reports remain unchanged.
+
+## DuckDB management ownership
+
+[DEC-0040](DEC-0040-deltazulu-managed-duckdb.md) is Accepted: Platform owns
+its DuckDB management boundary and strongly typed C# operations. QOD is
+not a mandatory component; remote Quack execution is optional and requires
+qualification. DEC-0018, DEC-0033 and DEC-0004 remain binding.

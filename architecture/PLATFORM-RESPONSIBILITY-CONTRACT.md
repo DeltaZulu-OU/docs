@@ -1,7 +1,7 @@
 # Platform responsibility and execution boundaries
 
 Current target interpretation of Accepted DEC-0005/0006/0007,
-DEC-0012/0013/0018/0019/0022/0026/0029/0030/0032/0033/0034/0036/0037/0038.
+DEC-0012/0013/0018/0019/0022/0026/0029/0030/0032/0033/0034/0036/0037/0038/0040.
 See the [Platform reconciliation report](../reports/2026-11-27-platform-documentation-reconciliation.md) for source evidence.
 No new policy or production readiness claim is made here.
 
@@ -44,6 +44,21 @@ identity follows DEC-0037. The
 candidate C06/C07 qualification; do not infer that a legacy mediation
 service satisfies it. Historical user stories and gap analyses do not
 establish current production readiness.
+
+## Analytical database management
+
+Under [DEC-0040](../decisions/DEC-0040-deltazulu-managed-duckdb.md), Platform owns
+the DuckDB management boundary, including typed schema deployment and
+validation, connection lifecycle, typed ingestion, retention, backup/restore
+orchestration and operational diagnostics. Reuse native database and
+deployment facilities for transactions, recovery and supervision. Keep
+SQL emission and execution inside designated DuckDB infrastructure, with
+existing KQL and schema authorities unchanged. This is not a new
+general-purpose database management product. Embedded DuckDB.NET remains
+the reference baseline; optional remote Quack execution is unqualified
+and QOD is not required. DuckLake remains the accepted durable lake
+(DEC-0018/0033); no change to the collector intermediate (DEC-0004) or
+unrelated application persistence is implied.
 
 ## Product and management surfaces
 

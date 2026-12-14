@@ -420,6 +420,32 @@ QT identifiers below are scenario identifiers, not mandatory separate test metho
 
 Sequence: (1) rebaseline source, consumers, decisions and qualification; (2) reproduce DZP-03, 02, 04 and 16 first, then remaining correctness hypotheses, without speculative fixes; (3) obtain required owner decisions and implement small independent graph/priority/extraction corrections and coherent configuration lifecycle corrections with regressions; (4) qualify termination and malformed inputs in controlled processes; (5) qualify permanent CI, pinned differential cases, clean locked builds and applicable current packed Agent/LogCluster consumers, including declared types and original evidence; (6) reconcile documentation and remove temporary infrastructure; (7) run conditional performance experiments only where justified. Maintain existing branch-based workflow, no GitHub issues or PRs, integration only under established approval rules. Source predictions are not test-verified findings. Complete all confirmed in-scope defects and accepted obligations before closure; do not close investigative items without evidence or turn optional optimisation hypotheses into implementation obligations. No separate long-lived Parse roadmap.
 
+### C03/C05/C07/C10/C16 — DeltaZulu-owned DuckDB management (14 December 2026)
+
+Owner-approved [DEC-0040](../decisions/DEC-0040-deltazulu-managed-duckdb.md) retains
+Platform-owned DuckDB management and strongly typed C# database operations.
+The [research reconciliation](../reports/2026-12-14-duckdb-management-reconciliation.md) maps
+F01–F32 and proposed DBM-01–11 labels to existing C work. These are not new
+work-item identifiers. No current implementation is closed by this decision.
+
+| Existing item | Applicable management work and acceptance |
+|---|---|
+| C03/C10 | Reproduce physical type override, alias, precision and nullability discrepancies; reconcile declared types and effective physical declarations with catalogue authority. Preserve open temporal/dynamic decisions and canonical mapping; verify actual schema, values and loss diagnostics. |
+| C16 | Inventory production SQL entry points and schema/connection/reader consumers; consolidate structured schema and command boundaries, exact identifiers, DDL and inspection, management diagnostics and resource lifecycle. Retain generated SQL in existing emitters and controlled catalogue statements in infrastructure. Verify existing constraints, field ordering, schema drift and concurrent execution; remove redundant provider/mapping code only after parity. |
+| C05/C07 | Consolidate typed ingestion and transaction coordination on the selected path; qualify exact column identity/order, durable acceptance, partial failures, idempotent replay, retention and checkpoint coordination without changing Forward or LocalStream ownership. |
+| C04/C07/C16 | Coordinate backup/restore and maintenance with native engine and deployment infrastructure; verify applicable evidence, integrity, recovery and retention contracts without introducing a generic database control plane. |
+| C06 | Retain KQL binding, planning and DuckDB emission ownership; qualify analytical result equivalence across any approved execution changes. |
+| C14 | Maintain the qualified embedded baseline; qualify an approved DuckDB/provider change with locked current dependencies and applicable scalar, integration and Linux/Windows tests before adoption. Preserve existing qualification obligations. |
+
+Sequence the mandatory corrections with their existing phases and dependencies.
+This is documentation reconciliation only; obtain separate implementation
+authorisation as required by the existing execution boundary. DuckDB 2.0
+and Quack experiments are candidate evaluations, not a commitment to an
+upgrade, remote-only execution or a new dependency. QOD is deferred. Do not
+make deferred candidate adoption a Milestone 1 closure condition. DEC-0018,
+DEC-0033 and DEC-0004 remain binding; no DuckLake or collector-type-contract
+change is approved. Preserve Phase 1A/1B and existing roadmap scope.
+
 ### C16 — Future entity-keyed alert suppression (low priority)
 
 Owner direction, 2026-12-03: implement a DeltaZulu-native solution informed by [the Sentinel suppression case study](https://detect.fyi/implementing-an-alert-suppression-function-in-microsoft-sentinel-3fc7c9a2a401), not a one-to-one reproduction. Schedule late in Phase 8, after the C06/C07 detection-result, evidence-identity and recovery foundations and basic Operations workflows are established. Do not interrupt the current consolidation sequence or raise the priority of C16. This elaborates the existing C16 suppression obligation; it is not a new C-item or a reason to close any unfinished requirement.
@@ -499,6 +525,7 @@ selects eight telemetry families plus two operational views for the MVP; `DEC-00
 remain recorded in `decisions/`; this roadmap links to them rather
 than creating parallel decision numbering.
 Owner selections for Agent semantic correctness (3 December 2026) are recorded in Phase 1A above; permanent decision reconciliation is an explicit 1A.0 obligation.
+[DEC-0040](../decisions/DEC-0040-deltazulu-managed-duckdb.md) resolves DuckDB management ownership; optional remote Quack deployment and any change to lake or collector type policy remain separate decisions.
 
 ## Architecture and verification boundaries
 

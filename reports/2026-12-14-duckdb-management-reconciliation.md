@@ -1,0 +1,72 @@
+# DuckDB management research reconciliation — 14 December 2026
+
+**Status:** Source-review observations and candidate experiments; no runtime
+qualification or product implementation in this increment. Owner-approved
+management policy is in [DEC-0040](../decisions/DEC-0040-deltazulu-managed-duckdb.md).
+Existing work is tracked in the [consolidated roadmap](../roadmaps/CONSISTENCY-CORRECTNESS-ROADMAP.md);
+this report is not an independent work list.
+
+## Evidence boundary
+
+The research inspected Platform at
+[a92dc986](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/tree/a92dc9868aaa5ce1e97c8870412b20e67092016a)
+and selected default-branch files; rebaseline on the implementation branch
+before changing code. Relevant source includes
+[SchemaObjectDef](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/blob/a92dc9868aaa5ce1e97c8870412b20e67092016a/src/DeltaZulu.Platform.Domain/Analytics/Schema/SchemaObjectDef.cs),
+[SchemaEmitter](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/blob/a92dc9868aaa5ce1e97c8870412b20e67092016a/src/DeltaZulu.Platform.Data.DuckDb/Sql/SchemaEmitter.cs),
+[SchemaApplier](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/blob/a92dc9868aaa5ce1e97c8870412b20e67092016a/src/DeltaZulu.Platform.Data.DuckDb/SchemaApplier.cs),
+[DuckDbSqlText](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/blob/a92dc9868aaa5ce1e97c8870412b20e67092016a/src/DeltaZulu.Platform.Data.DuckDb/Sql/DuckDbSqlText.cs),
+[DuckDbRawLogSubscriber](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/blob/a92dc9868aaa5ce1e97c8870412b20e67092016a/src/DeltaZulu.Platform.Data.DuckDb/Ingestion/DuckDbRawLogSubscriber.cs)
+and [QueryRuntime.DataOnly](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/blob/a92dc9868aaa5ce1e97c8870412b20e67092016a/src/DeltaZulu.Platform.Data.DuckDb/QueryRuntime.DataOnly.cs).
+The preceding research used native Quack development revision
+[a8b97ef](https://github.com/duckdb/duckdb-quack/tree/a8b97ef67a46194f22ea9d59cb2c1d99fc28e9ac),
+[quack-net](https://github.com/CurtHagenlocher/quack-net),
+[GizmoData driver v1.1.0](https://github.com/gizmodata/adbc-driver-quack/tree/v1.1.0)
+and [Arrow ADBC release source](https://github.com/apache/arrow-adbc/tree/apache-arrow-adbc-25/csharp).
+These observations do not constitute a complete SQL call-site inventory or
+prove release interoperability. No live C# Quack test was executed.
+
+## Finding disposition
+
+F labels identify observations from the research, not additional roadmap
+items. Confirm effective current behaviour with focused regressions before
+changing implementation. A design characteristic is not necessarily a defect.
+
+| Findings | Observation or hypothesis | Existing ownership / disposition |
+|---|---|---|
+| F01–F04 | String physical-type overrides, omitted declared nullability in table emission and validation, NUMERIC/DOUBLE alias discrepancy | C03/C10/C16: reproduce effective type, precision, nullability and reconciliation defects; distinguish view metadata from enforceable table constraints |
+| F05–F06 | Concatenated qualified identifiers, conditional quoting | C16: qualify identifier identity and generated SQL, including reserved words and punctuation |
+| F07–F10 | Raw internal-view bodies, SQL execution entry points, Dapper and startup SQL | C16: classify production, compiler and fixture paths; consolidate application-facing typed operations; remove dependencies only where redundant |
+| F11–F14 | Managed Quack protocol 1 versus inspected upstream protocol 3; changed append protocol; no independent parameter collection in inspected prepare request | Deferred remote candidate research, not a current product defect or adoption obligation |
+| F15–F16 | Parameterised multi-row inserts and duplicated writer construction | C05/C07/C16: consolidate typed ingestion where justified; preserve binding, provenance and durable acceptance |
+| F17 | Per-writer locking with shared connection may not establish connection-wide coordination | C16/C05/C07: reproduce concurrent behaviour; no confirmed runtime failure yet |
+| F18 | Public streaming API exposes DuckDB.NET reader types | C16: inspect consumers and avoid exposing provider details where not needed; no new general-purpose abstraction |
+| F19 | Remote durability/replay unqualified | Deferred remote candidate; existing C05/C07 durability gates remain mandatory for the selected path |
+| F20 | DuckDB 2.0 scalar representation decisions open | C03: retain existing DB02/DB06 and dynamic policy gates; C14 qualifies any approved provider change |
+| F21–F23 | Quack protocol maturity; GizmoData v1.1.0 protocol support; ADBC native loading | Candidate research only; no dependency selection |
+| F24–F26 | Arrow-derived table creation, incomplete DDL model and non-bijective native-type conversion | Candidate research; physical schema authority stays in Platform; reconcile DEC-0004 before adoption |
+| F27–F29 | Decimal128(38,0) precision does not cover the full 128-bit integer domains; positional ingestion; multi-query metadata | Candidate-specific tests if Arrow/ADBC is selected; current C03/C05/C16 semantic and ordering obligations unchanged |
+| F30–F31 | Candidate cancellation/heartbeat support and DuckDB 2.0.1 duplicate-match mutation behaviour | C05/C07/C14/C16 if affected by an approved engine/transport choice; require deterministic replay and recovery |
+| F32 | Live C# qualification unavailable during research | Experimental evidence absent; do not claim passed tests |
+
+## Work-package reconciliation
+
+DBM labels were sequencing aids in the management discussion. The
+consolidated roadmap retains its existing C identifiers.
+
+| Proposed DBM work | Placement |
+|---|---|
+| 01–03: inventory, reconcile, ownership | C08 documentation; C16 implementation inventory and scope |
+| 04–06: correct schema defects, physical types, typed command boundary | C03/C10/C16; C06 compiler semantic qualification remains intact |
+| 07: typed ingestion and connections | C05/C07/C16 |
+| 08: DuckDB 2.0/provider qualification | C14 when an upgrade is proposed; C03 for scalar impact |
+| 09: maintenance and recovery | C04/C05/C07/C16; retain evidence/restore and durability requirements |
+| 10: optional Quack evaluation | Deferred candidate, not an adoption or milestone gate |
+| 11: integrated Linux/Windows qualification | C14 and affected existing work items; preserve all applicable existing CI gates |
+
+The mandatory work is correctness of the selected application-owned path,
+not implementation of every experimental alternative. QOD is deferred;
+DuckLake, the collector intermediate contract, unrelated SQLite persistence
+and previously unresolved temporal policies are not changed. No production
+dependencies, source, release or workflow changes are authorised by this
+report.

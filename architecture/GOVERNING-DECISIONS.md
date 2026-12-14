@@ -90,6 +90,7 @@ _No Decision names this repository yet._
 | [`DEC-0036`](../decisions/DEC-0036-detection-provenance.md) | Accepted | Make detection provenance a first-class contract independent of alert identity |
 | [`DEC-0037`](../decisions/DEC-0037-event-identity-boundaries.md) | Accepted | Separate event identity domains and deduplication boundaries |
 | [`DEC-0038`](../decisions/DEC-0038-medallion-schema-conventions.md) | Accepted | Consolidated Medallion schema, naming and field normalization conventions |
+| [`DEC-0040`](../decisions/DEC-0040-deltazulu-managed-duckdb.md) | Accepted | Keep DuckDB management within DeltaZulu |
 
 ## Estate-wide (no single repository)
 
