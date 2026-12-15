@@ -437,7 +437,7 @@ work-item identifiers. No current implementation is closed by this decision.
 | C06 | Retain KQL binding, planning and DuckDB emission ownership; qualify analytical result equivalence across any approved execution changes. |
 | C14 | Maintain the qualified embedded baseline; qualify an approved DuckDB/provider change with locked current dependencies and applicable scalar, integration and Linux/Windows tests before adoption. Preserve existing qualification obligations. |
 
-Implementation checkpoint (15 December 2026): the [reconciliation report](../reports/2026-12-14-duckdb-management-reconciliation.md#implementation-checkpoint--15-december-2026) records pinned Platform commits and CI evidence. The 1,494-test baseline passed Linux and Windows. Subsequent typed boundary, live catalogue validation, diagnostics and reapplication increments are on the consolidated qualification branch; integrated qualification and residual acceptance obligations remain open. No parent C-item is closed by this checkpoint.
+Implementation checkpoint (15 December 2026): the [reconciliation report](../reports/2026-12-14-duckdb-management-reconciliation.md#implementation-checkpoint--15-december-2026) records pinned Platform commits and CI evidence. The 1,494-test baseline passed Linux and Windows; the integrated 1,502-test suite passed Linux, Windows and macOS at c244cf2 with one assertion-order warning per build. The test-only warning correction is on the consolidated qualification branch; clean CI confirmation and residual acceptance obligations remain open. No parent C-item is closed by this checkpoint.
 
 Sequence the mandatory corrections with their existing phases and dependencies.
 This is documentation reconciliation only; obtain separate implementation
