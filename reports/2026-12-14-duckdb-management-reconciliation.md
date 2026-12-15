@@ -70,3 +70,17 @@ DuckLake, the collector intermediate contract, unrelated SQLite persistence
 and previously unresolved temporal policies are not changed. No production
 dependencies, source, release or workflow changes are authorised by this
 report.
+
+
+## Implementation checkpoint — 15 December 2026
+
+Work is consolidated on [Platform's management branch](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/tree/test/duckdb-management-operations). The accepted policy remains DEC-0040; the following evidence does not close the parent C items or authorise integration.
+
+| Evidence | Disposition |
+|---|---|
+| [4fa1081](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/commit/4fa10811ff6e55807a8125276d84aacb3bbb812e), [CI 49304405226](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/actions/runs/49304405226) | Linux and Windows: 1,494/1,494 each, zero warnings/errors/skips; macOS cancelled. Typed physical declarations, identifiers, ordering, nullability, composite receipt keys, transaction-wide insertion, shared session coordination, native standalone snapshot and transactional applied-declaration provenance are qualified within the tested scope. |
+| [19eecb4](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/commit/19eecb49a8e75dc7240105c5ac2636667ea7c77a), [CI 49553989339](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/actions/runs/49553989339) | Linux and macOS: 1,497/1,497 each, zero warnings/errors/skips; Windows superseded by subsequent branch update. Native internal-view statements moved from the domain catalogue to infrastructure without a new query compiler. Public raw execution and native reader callbacks restricted; built-in development seeding exposed as a bounded operation. |
+| [600c9dd](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/commit/600c9dd8435e7dc33f65cb5d63c18e54262871c9), [CI 49554500064](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/actions/runs/49554500064) | Linux: 1,500/1,500, zero failures/skips, one MSTEST0017 warning; Windows/macOS superseded. Validate current-catalogue object existence and kind, unexpected as well as missing primary keys, and invariant numeric literals. Restrict caller-defined startup SQL to internal infrastructure/test access. |
+| [c244cf2](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/commit/c244cf26a02b84886297d3bafe965a8b7b678744), [CI 49554822143](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/actions/runs/49554822143) | Implemented typed maintenance status and an integrated active-catalogue reapplication/seed/provenance regression. Final qualification outstanding at this checkpoint. |
+
+F07/F08/F10/F18 are addressed by the restricted interface increments, pending integrated Linux/Windows qualification. F09 (Dapper) remains an implementation detail of fixed-shape infrastructure operations; removal is not a mandatory architectural requirement and requires demonstrated parity. The SQL inventory remains subject to final source/consumer review. Schema fingerprints describe applied declarations, not an independent proof of live view definitions. Full view-type fidelity, migration safety policy, process-crash/recovery, multi-store and DuckLake recovery, retention and operational deployment remain distinct acceptance obligations under the existing roadmap. No provider upgrade, Quack/QOD adoption, DuckLake or evidence-lifecycle policy change, or release is implied.
