@@ -82,6 +82,41 @@ Work is consolidated on [Platform's management branch](https://github.com/DeltaZ
 | [19eecb4](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/commit/19eecb49a8e75dc7240105c5ac2636667ea7c77a), [CI 49553989339](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/actions/runs/49553989339) | Linux and macOS: 1,497/1,497 each, zero warnings/errors/skips; Windows superseded by subsequent branch update. Native internal-view statements moved from the domain catalogue to infrastructure without a new query compiler. Public raw execution and native reader callbacks restricted; built-in development seeding exposed as a bounded operation. |
 | [600c9dd](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/commit/600c9dd8435e7dc33f65cb5d63c18e54262871c9), [CI 49554500064](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/actions/runs/49554500064) | Linux: 1,500/1,500, zero failures/skips, one MSTEST0017 warning; Windows/macOS superseded. Validate current-catalogue object existence and kind, unexpected as well as missing primary keys, and invariant numeric literals. Restrict caller-defined startup SQL to internal infrastructure/test access. |
 | [c244cf2](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/commit/c244cf26a02b84886297d3bafe965a8b7b678744), [CI 49554822143](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/actions/runs/49554822143) | Linux, Windows and macOS: 1,502/1,502 each, zero failures/skips, one MSTEST0017 assertion-order warning per build. Typed maintenance status and integrated active-catalogue reapplication, 500 fixture rows and unchanged declaration provenance verified. |
-| [642f85a](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/commit/642f85a23396828ea1af77b5b25143a9bd6fba6f) | Test-only assertion correction; clean integrated CI confirmation remains pending. |
+| [642f85a](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/commit/642f85a23396828ea1af77b5b25143a9bd6fba6f) | [CI 49555393583](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/actions/runs/49555393583): Linux, Windows and macOS: 1,502/1,502 each; zero warnings, errors, failures and skips. |
 
-F07/F08/F10/F18 are addressed and passed integrated Linux/Windows functional qualification at c244cf2 within the tested scope; final clean CI confirmation remains pending. F09 (Dapper) remains an implementation detail of fixed-shape infrastructure operations; removal is not a mandatory architectural requirement and requires demonstrated parity. The SQL inventory remains subject to final source/consumer review. Schema fingerprints describe applied declarations, not an independent proof of live view definitions. Full view-type fidelity, migration safety policy, process-crash/recovery, multi-store and DuckLake recovery, retention and operational deployment remain distinct acceptance obligations under the existing roadmap. No provider upgrade, Quack/QOD adoption, DuckLake or evidence-lifecycle policy change, or release is implied.
+F07/F08/F10/F18 passed integrated three-platform functional and clean-build qualification at 642f85a within the tested scope. F09 (Dapper) remains an implementation detail of fixed-shape infrastructure operations; removal is not a mandatory architectural requirement and requires demonstrated parity. The SQL inventory remains subject to final source/consumer review. Schema fingerprints describe applied declarations, not an independent proof of live view definitions. Live view-definition equivalence, process-crash/recovery, multi-store and DuckLake recovery, retention and operational deployment remain distinct acceptance obligations under the existing roadmap. No provider upgrade, Quack/QOD adoption, DuckLake or evidence-lifecycle policy change, or release is implied.
+
+
+## Internal-view, migration and recovery checkpoint — 15 December 2026
+
+| Evidence | Disposition |
+|---|---|
+| [5963152](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/commit/596315276b3474900fc0401f0be809fa9cc58754) | Complete SourceUtilization column metadata by inheriting SourceLatest's columns; preserve native wide SUM accumulation and explicitly enforce existing BIGINT result contracts through checked casts; widen the source forwarding-failure denominator before addition. Validate internal-view name/order/physical types at application, not inferred view nullability. Tests verify all nine views and signed Int64 boundary/overflow behaviour. |
+| [0bd17f9](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/commit/0bd17f9798e02dd0a8aaf331fcd41ce6e4ca0c40), [CI 49613790393](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/actions/runs/49613790393) | Invoke the existing conservative provenance classifier and safety guard before DDL when the current catalogue has an existing declaration ledger. Block changed and omitted recorded definitions, allow additions; verify no change to previous rows, views or ledger on rejection. Linux and Windows: 1,506/1,506 each, zero warnings/errors/failures/skips; macOS superseded by the next run. |
+| [20cce50](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/commit/20cce5028f256334f0ddaa5a797c702eff719be1), [CI 49614459526](https://github.com/DeltaZulu-OU/DeltaZulu.Platform/actions/runs/49614459526) | Native snapshot/restore with actual retained LocalStream records, one occurrence already persisted at the snapshot point and a later occurrence in the stream. Restore to a new file, replay both records, verify matching receipt count, raw text and no duplication; checkpoint only through the existing consumer after accepted writes. Qualification pending at this checkpoint. |
+
+The migration guard is declaration-ledger-based; it does not independently prove
+that a live view has the same semantic definition as its recorded hash. A missing
+ledger is first application, not evidence that an existing database was
+previously qualified. Internal-view nullability remains a logical/result
+contract, not a physical table constraint. No automatic migration or
+AllowUnsafe production override was introduced.
+
+### Recovery and retention acceptance boundary
+
+DEC-0033 keeps LocalStream as bounded replay storage and DuckLake as the
+durable evidence surface. C05/C07 require coordinated durable acceptance
+and scoped idempotency, not merely a successful native database copy.
+
+| Scenario | Required outcome |
+|---|---|
+| Standalone native file snapshot after lake commit and before stream checkpoint | Restore evidence and matching receipt together; retained stream replay is idempotent. Qualification fixture at 20cce50. |
+| Lake restored behind the surviving subscription checkpoint | Do not treat the later checkpoint as proof of restored durable acceptance. Require a verified replay range and explicit recovery of progress; never silently skip the lost interval. |
+| Replay range has expired | Report an unrecoverable gap explicitly; do not fabricate evidence or mark the interval complete. |
+| Abrupt process termination before and after the database transaction commit | Qualify native recovery and receipt/evidence atomicity using an isolated subprocess, rather than orderly disposal. |
+| Multiple attached stores or DuckLake | Require a coordinated recovery point and restoration validation for participating stores; the standalone native snapshot deliberately rejects additional attachments. |
+| Production retention, receipt reclamation and checkpoint compaction | Keep under C04/C05/C07 and existing owner approval gates; no new expiration threshold or destructive deletion rule is implied by standalone backup support. |
+
+No deletion of evidence, retention implementation, checkpoint rewind, provider
+upgrade, product merge or package publication is authorised by this report.
+The C-item status and the parallel Phase 1A/1B work remain unchanged.
